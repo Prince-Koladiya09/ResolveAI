@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from resolveai.config import Settings
 from resolveai.db import connect
+from resolveai.knowledge import index
 from resolveai.leases import claim, fail, finish, heartbeat
 
 
@@ -40,9 +41,13 @@ def process(engine, job):
     thread = Thread(target=renew, daemon=True)
     thread.start()
     try:
+        if job.kind == "index":
+            return finish(engine, job, lambda conn: index(conn, job.revision_id))
         if job.kind == "analyze":
             return finish(engine, job, lambda conn: unavailable(conn, job))
         fail(engine, job, "service_unavailable", False)
+    except ValueError:
+        fail(engine, job, "invalid_input", False)
     except Exception:  # noqa: BLE001 - isolate job failures and redact exception details
         logging.getLogger(__name__).error("job failed id=%s kind=%s", job.id, job.kind)
         fail(engine, job, "processing_failure")

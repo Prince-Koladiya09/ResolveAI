@@ -46,3 +46,4 @@ jobs:
           npx playwright install --with-deps chromium --only-shell
           node browser/session.mjs
           node browser/ticket.mjs
+          node browser/knowledge.mjs

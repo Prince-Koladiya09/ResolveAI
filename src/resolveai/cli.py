@@ -3,11 +3,13 @@ import json
 import os
 import shutil
 import subprocess
+from uuid import UUID
 
 import httpx
 
 from .config import Settings
 from .db import available, connect
+from .knowledge import index
 from .seed import seed_users
 
 
@@ -56,6 +58,15 @@ def doctor(settings):
     return 0 if ready else 1
 
 
+def index_revision(settings, revision):
+    engine = connect(settings)
+    try:
+        with engine.begin() as conn:
+            index(conn, revision)
+    finally:
+        engine.dispose()
+
+
 def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(required=True)
@@ -63,6 +74,9 @@ def main():
     seed = commands.add_parser("seed")
     seed.add_argument("--profile", choices=["demo"], required=True)
     seed.set_defaults(run=lambda settings: seed_users(settings, args.profile))
+    build = commands.add_parser("index")
+    build.add_argument("--revision", type=UUID, required=True)
+    build.set_defaults(run=lambda settings: index_revision(settings, args.revision))
     args = parser.parse_args()
     return args.run(Settings())
 

@@ -7,6 +7,7 @@ from resolveai.db import available, connect
 
 from .auth import router
 from .errors import install_errors
+from .knowledge import router as knowledge
 from .tickets import router as tickets
 
 
@@ -27,6 +28,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     install_errors(app)
     app.include_router(router)
     app.include_router(tickets)
+    app.include_router(knowledge)
 
     @app.get("/health/live")
     def live():
