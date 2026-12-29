@@ -62,6 +62,12 @@ The importer aborts on unexpected checksums or malformed records. Keep data/raw 
 
 Use `uv run python -m resolveai.networks` from the root for the two explicit model downloads. Set DENSE_ENABLED=true and COMPOSE_PROFILES=dense in the private .env file, then run `docker compose --profile dense up -d --build --wait`. The profile keeps Qdrant on the Compose network. Use `docker compose exec worker python -m evaluation.retrieval` for the disposable benchmark with the original six demo policies. See [retrieval results](reports/retrieval.md). Remove COMPOSE_PROFILES and set DENSE_ENABLED=false for lexical-only operation.
 
+## Local generation
+
+For the optional inference profile, run `docker compose --profile inference up -d ollama`, then explicitly download the model with `docker compose exec ollama ollama pull qwen2.5:1.5b`. Set MODEL_ID=qwen2.5:1.5b and COMPOSE_PROFILES=dense,inference in .env if the dense profile is configured. For lexical-only retrieval use COMPOSE_PROFILES=inference. Recreate the worker with `docker compose up -d --build --wait`.
+
+Run `docker compose exec -T worker python -m evaluation.generation` to exercise real generation and injected outages. See [model checks and limitations](reports/generation.md). Clear MODEL_ID and remove inference from COMPOSE_PROFILES to return to extractive mode. A digest mismatch prevents use of the model. Keep the pinned digest unless you have independently reviewed and tested a new checkpoint.
+
 ## Intent model
 
 With Compose running, train locally using `uv run --locked --group training python -m resolveai.cli train --task intent --config configs/intent.yaml`. Inspect reports/intent-validation.json and compare against [the baseline](reports/intent.md). The CLI registers a candidate. After review, use `uv run python -m resolveai.cli activate --run RUN_UUID` with the printed identifier. The worker reads checksummed JSON from artifacts/models via a read-only bind mount. Activation requeues open synthetic cases. Keep artifacts with the database across restarts.

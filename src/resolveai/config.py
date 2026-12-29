@@ -19,6 +19,10 @@ class Settings(BaseSettings):
     rerank_minimum: float = -10.18
     ollama_url: str = "http://127.0.0.1:11434"
     model_id: str = ""
+    model_digest: str = (
+        "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+    )
+    generation_timeout: float = 45.0
     artifact_dir: Path = Path("artifacts")
 
     @model_validator(mode="after")

@@ -17,7 +17,7 @@ try {
   await button('Create ticket').click()
   await button('Claim ticket').click()
   await button('Request draft').click()
-  await button('Open source').first().click()
+  await button('Open source').first().click({timeout:165000})
   await page.getByRole('region',{name:'Evidence'}).getByText(/Card payments/).waitFor()
   await button('Close source').click()
   const approved='Please confirm whether the two posted amounts match.'

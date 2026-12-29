@@ -46,7 +46,7 @@ def smoke(settings):
                 path, json={"expected_version": 1, "action": "claim"}
             ).raise_for_status()
             job = create(path + "/jobs", {"kind": "draft", "input_revision": 1})
-            for _ in range(60):
+            for _ in range(330):
                 result = api.get("jobs/" + job["job_id"]).raise_for_status().json()
                 if result["state"] == "succeeded":
                     break

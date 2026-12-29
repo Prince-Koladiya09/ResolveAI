@@ -13,6 +13,7 @@ class Proposal:
     sources: list
     body: str | None = None
     reason: str | None = None
+    generation: dict | None = None
 
 
 def extract(query, hits, mode="extractive"):
@@ -60,7 +61,7 @@ def prepare(engine, job, dense=None, generator=None):
             hits = dense(query, hits)
         except (ConnectionError, TimeoutError):
             pass
-    if generator and hits:
+    if generator:
         try:
             return generator(query, hits)
         except (ConnectionError, TimeoutError):
@@ -92,6 +93,7 @@ def persist(conn, job, proposal):
             "extractive", [], reason="Policy changed. Request a new suggestion."
         )
     config = {
+        "generation": proposal.generation,
         "retriever": proposal.sources[0].get("retriever", "bm25")
         if proposal.sources
         else "none",
@@ -101,20 +103,29 @@ def persist(conn, job, proposal):
     run = conn.scalar(
         text("""
         INSERT INTO runs(task,model_name,stage,commit_sha,config_json)
-        VALUES('draft','extractive-v1','fixture','unavailable',:config) RETURNING id
+        VALUES('draft',:model,:stage,'unavailable',:config) RETURNING id
     """),
-        {"config": Jsonb(config)},
+        {
+            "config": Jsonb(config),
+            "model": proposal.generation["model"]
+            if proposal.generation
+            else "extractive-v1",
+            "stage": "local" if proposal.generation else "fixture",
+        },
     )
     draft = conn.scalar(
         text("""
         INSERT INTO drafts(ticket_id,input_revision,job_id,run_id,mode,text,state,abstention_reason,prompt_version,retrieval_config_json)
-        VALUES(:ticket_id,:input_revision,:id,:run,:mode,:body,:state,:reason,'extract-v1',:config)
+        VALUES(:ticket_id,:input_revision,:id,:run,:mode,:body,:state,:reason,:prompt,:config)
         RETURNING id
     """),
         {
             **job,
             "run": run,
             "mode": proposal.mode,
+            "prompt": proposal.generation["prompt"]
+            if proposal.generation
+            else "extract-v1",
             "body": proposal.body,
             "config": Jsonb(config),
             "state": "proposed" if proposal.body else "abstained",

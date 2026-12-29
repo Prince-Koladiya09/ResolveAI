@@ -1,5 +1,6 @@
 import logging
 import time
+from functools import partial
 from threading import Event, Thread
 
 from sqlalchemy import text
@@ -11,6 +12,7 @@ from resolveai.dense import retrieve
 from resolveai.inference import classify, persist_predictions
 from resolveai.knowledge import index
 from resolveai.leases import claim, fail, finish, heartbeat
+from resolveai.ollama import generate
 from resolveai.proposal import persist, prepare
 
 
@@ -56,10 +58,11 @@ def process(engine, job, settings=None):
         if job.kind == "draft":
             dense = None
             if settings and settings.dense_enabled:
-                from functools import partial
-
                 dense = partial(retrieve, engine, settings)
-            proposal = prepare(engine, job, dense=dense)
+            generator = (
+                partial(generate, settings) if settings and settings.model_id else None
+            )
+            proposal = prepare(engine, job, dense=dense, generator=generator)
             return finish(engine, job, lambda conn: persist(conn, job, proposal))
         fail(engine, job, "service_unavailable", False)
     except ValueError:
