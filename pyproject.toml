@@ -26,6 +26,10 @@ dev = [
     "pytest>=8,<10",
     "ruff>=0.14,<1",
 ]
+training = [
+    "scikit-learn>=1.9.1",
+    "threadpoolctl>=3.8.0",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/resolveai", "apps/api"]
