@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     demo_agent_password: SecretStr | None = None
     demo_admin_password: SecretStr | None = None
     qdrant_url: str = "http://127.0.0.1:6333"
+    dense_enabled: bool = False
+    rerank_minimum: float = -10.18
     ollama_url: str = "http://127.0.0.1:11434"
     model_id: str = ""
     artifact_dir: Path = Path("artifacts")
