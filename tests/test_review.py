@@ -1,3 +1,4 @@
+import multiprocessing
 from concurrent.futures import ThreadPoolExecutor
 from uuid import uuid4
 
@@ -6,6 +7,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 
 from apps.worker.main import process
+from resolveai.db import connect
 from resolveai.knowledge import index, publish, stage
 from resolveai.leases import claim, finish
 from resolveai.proposal import persist, prepare
@@ -85,6 +87,60 @@ def desk(client, account):
         return url, draft(url, outage)
 
     return create, post, draft, signin
+
+
+def child_worker(database, interrupt):
+    assert database.profile == "test"
+    engine = connect(database)
+    job = claim(engine)
+    assert job.kind == "draft"
+    if interrupt:
+        prepare(engine, job)
+        raise SystemExit(23)
+    assert process(engine, job)
+
+
+def test_restart_after_generation(desk, client, database):
+    create, post, _, _ = desk
+    url, _ = create()
+    job = post(url + "/jobs", {"kind": "draft", "input_revision": 1}).json()
+    ctx = multiprocessing.get_context("spawn")
+    engine = client.app.state.engine
+    params = {"id": job["job_id"]}
+    for interrupt in (True, False):
+        worker = ctx.Process(target=child_worker, args=(database, interrupt))
+        worker.start()
+        worker.join(30)
+        if worker.is_alive():
+            worker.terminate()
+            worker.join()
+            pytest.fail("Worker timed out")
+        assert worker.exitcode == (23 if interrupt else 0)
+        if interrupt:
+            with engine.begin() as conn:
+                assert (
+                    conn.execute(
+                        text(
+                            "UPDATE jobs SET lease_until=now()-interval '1 minute' WHERE id=:id AND state='running'"
+                        ),
+                        params,
+                    ).rowcount
+                    == 1
+                )
+    with engine.connect() as conn:
+        assert (
+            conn.scalar(text("SELECT count(*) FROM drafts WHERE job_id=:id"), params)
+            == 1
+        )
+        assert (
+            conn.scalar(
+                text(
+                    "SELECT lease_expiries FROM jobs WHERE id=:id AND state='succeeded'"
+                ),
+                params,
+            )
+            == 1
+        )
 
 
 def test_a1_edit_and_audit(desk, client):

@@ -29,11 +29,12 @@ from .ticket_types import (
 router = APIRouter(prefix="/api/v1")
 
 
-def fetch(conn, ticket_id, lock=False):
+def fetch(conn, ticket_id, lock=False, *, shared=False):
     row = (
         conn.execute(
             text(
-                "SELECT * FROM tickets WHERE id=:id" + (" FOR UPDATE" if lock else "")
+                "SELECT * FROM tickets WHERE id=:id"
+                + (" FOR UPDATE" if lock else " FOR SHARE" if shared else "")
             ),
             {"id": ticket_id},
         )
@@ -178,7 +179,7 @@ def inbox(
 
 @router.get("/tickets/{ticket_id}")
 def detail(ticket_id: UUID, actor: Identity = Authenticated, conn=DB) -> Detail:
-    ticket = fetch(conn, ticket_id, True)
+    ticket = fetch(conn, ticket_id, shared=True)
 
     def rows(sql):
         return conn.execute(text(sql), ticket).mappings().all()

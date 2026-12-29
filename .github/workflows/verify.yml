@@ -50,3 +50,4 @@ jobs:
           node browser/knowledge.mjs
           node browser/review.mjs
           node browser/evaluation.mjs
+          node browser/acceptance.mjs

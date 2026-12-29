@@ -5,7 +5,7 @@ def claim(engine):
     with engine.begin() as conn:
         conn.execute(
             text("""
-            UPDATE jobs SET state='failed',error_code='lease_exhausted',lease_token=null,lease_until=null
+            UPDATE jobs SET state='failed',error_code='lease_exhausted',lease_token=null,lease_until=null,lease_expiries=lease_expiries+1
             WHERE state='running' AND lease_until<=now() AND attempts>=3
         """)
         )
@@ -18,7 +18,8 @@ def claim(engine):
                 ORDER BY next_run_at,id FOR UPDATE SKIP LOCKED LIMIT 1
             )
             UPDATE jobs j SET state='running',lease_token=gen_random_uuid(),lease_until=now()+interval '30 seconds',
-                attempts=attempts+1,error_code=null FROM candidate WHERE j.id=candidate.id RETURNING j.*
+                attempts=attempts+1,lease_expiries=lease_expiries+(j.state='running')::int,
+                error_code=null FROM candidate WHERE j.id=candidate.id RETURNING j.*
         """)
             )
             .mappings()
