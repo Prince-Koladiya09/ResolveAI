@@ -30,6 +30,16 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+  worker:
+    image: resolveai-api
+    pull_policy: never
+    command: ["python", "-m", "apps.worker.main"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://resolveai:${POSTGRES_PASSWORD}@db/resolveai_demo
+    depends_on:
+      api:
+        condition: service_healthy
   web:
     build: apps/web
     ports: ["127.0.0.1:5173:5173"]
