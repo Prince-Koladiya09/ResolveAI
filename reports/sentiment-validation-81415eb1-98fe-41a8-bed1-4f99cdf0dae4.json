@@ -1,0 +1,116 @@
+{
+  "evaluation": "442d3ac9-a983-488d-b1ff-b3b1b05970d6",
+  "run": "81415eb1-98fe-41a8-bed1-4f99cdf0dae4",
+  "task": "sentiment",
+  "model": "MultinomialNB",
+  "split": "validation",
+  "commit": "d858351d47cac19c8e1d63c46fc863fadcf7fa13",
+  "checksum": "15e8ff44ac0c5e137bf3d49e6a26b7557d30b15d9d43fd2b893cac46e653a9c1",
+  "dataset": "31f6309412c13021b647ee1b1b2f86c24e4437bc0f50161beffb774761094443",
+  "n": 181,
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "confusion": [
+    [
+      16,
+      7,
+      34
+    ],
+    [
+      5,
+      20,
+      36
+    ],
+    [
+      10,
+      16,
+      37
+    ]
+  ],
+  "by_label": {
+    "negative": {
+      "support": 57,
+      "recall": 0.2807017543859649,
+      "f1": 0.36363636363636365
+    },
+    "neutral": {
+      "support": 61,
+      "recall": 0.32786885245901637,
+      "f1": 0.38461538461538464
+    },
+    "positive": {
+      "support": 63,
+      "recall": 0.5873015873015873,
+      "f1": 0.43529411764705883
+    }
+  },
+  "macro_f1": 0.3945152886329357,
+  "coverage": 0.9171270718232044,
+  "error_when_accepted": 0.5963855421686747,
+  "p95_ms": 0.10540000039327424,
+  "errors": [
+    {
+      "id": "7b064d8569769d4e8e971aa1",
+      "expected": "neutral",
+      "predicted": "positive",
+      "routed": "positive"
+    },
+    {
+      "id": "a1a3f901c2fcd31d6090d8b6",
+      "expected": "neutral",
+      "predicted": "positive",
+      "routed": "positive"
+    },
+    {
+      "id": "4690e19db957a93bbe736b86",
+      "expected": "neutral",
+      "predicted": "positive",
+      "routed": "positive"
+    },
+    {
+      "id": "430974babb48c7254ebfada8",
+      "expected": "negative",
+      "predicted": "positive",
+      "routed": "positive"
+    },
+    {
+      "id": "ad2f934315a42ee0fb8b76e4",
+      "expected": "negative",
+      "predicted": "positive",
+      "routed": "positive"
+    },
+    {
+      "id": "8a8ade4e740a44a1725fc684",
+      "expected": "neutral",
+      "predicted": "negative",
+      "routed": "negative"
+    },
+    {
+      "id": "2e78b7ea2018a612cd5f6f20",
+      "expected": "positive",
+      "predicted": "neutral",
+      "routed": "neutral"
+    },
+    {
+      "id": "c89d72215d54133542d62446",
+      "expected": "positive",
+      "predicted": "neutral",
+      "routed": "neutral"
+    },
+    {
+      "id": "e94bded551cd88abb600d9f7",
+      "expected": "neutral",
+      "predicted": "positive",
+      "routed": "positive"
+    },
+    {
+      "id": "89a6e4df64fca82fedd67b7e",
+      "expected": "negative",
+      "predicted": "neutral",
+      "routed": "neutral"
+    }
+  ]
+}
