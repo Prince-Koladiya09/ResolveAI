@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, type Identity } from './api'
-import { Console } from './Console'
+import { Inbox } from './Inbox'
 
 export function Desk() {
   const [user, setUser] = useState<Identity>()
@@ -53,7 +53,7 @@ export function Desk() {
     {error && <p className="error" role="alert">{error}</p>}
     {user ? <>
       <p className="identity">{user.email} · {user.role}</p>
-      <Console />
+      <Inbox user={user} />
     </> : <main className="login">
       <section>
         <small>SUPPORT DESK</small>
