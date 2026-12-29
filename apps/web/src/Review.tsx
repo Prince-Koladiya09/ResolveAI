@@ -87,6 +87,8 @@ export function Review({data,user,refresh}:Props) {
       {data.jobs.find(j=>j.kind==='draft')?.state==='failed' && <p role="alert">Draft failed. Retry or write your own reply.</p>}
       {error && <p role="alert">{error}</p>}
       {draft && <>
+          {draft.mode==='generated' && <p role="note">AI suggestion. Check every claim against the cited policy before approving.</p>}
+          {draft.mode==='extractive_fallback' && <p role="note">Generator unavailable. This is a verbatim policy excerpt.</p>}
         <p><strong>{draft.mode.replaceAll('_',' ')} · {draft.state}</strong></p>
         <aside>{draft.model_name} · {new Date(draft.created_at).toLocaleString()}</aside>
         {draft.abstention_reason && <p>{draft.abstention_reason}</p>}
