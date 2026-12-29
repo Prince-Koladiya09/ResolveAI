@@ -66,6 +66,43 @@
         "title": "Body_upload_api_v1_documents_post",
         "type": "object"
       },
+      "Correction": {
+        "additionalProperties": false,
+        "properties": {
+          "corrected_label": {
+            "title": "Corrected Label",
+            "type": "string"
+          },
+          "input_revision": {
+            "minimum": 1.0,
+            "title": "Input Revision",
+            "type": "integer"
+          },
+          "rationale": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Rationale",
+            "type": "string"
+          },
+          "task": {
+            "enum": [
+              "intent",
+              "priority",
+              "sentiment"
+            ],
+            "title": "Task",
+            "type": "string"
+          }
+        },
+        "required": [
+          "input_revision",
+          "task",
+          "corrected_label",
+          "rationale"
+        ],
+        "title": "Correction",
+        "type": "object"
+      },
       "Created": {
         "properties": {
           "analysis_job_id": {
@@ -84,12 +121,74 @@
         "title": "Created",
         "type": "object"
       },
+      "Decision": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "enum": [
+              "approve",
+              "edit_approve",
+              "reject",
+              "manual_approve"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "draft_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Draft Id"
+          },
+          "expected_version": {
+            "minimum": 1.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "final_text": {
+            "anyOf": [
+              {
+                "maxLength": 8000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Text"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "expected_version",
+          "decision"
+        ],
+        "title": "Decision",
+        "type": "object"
+      },
       "Detail": {
         "properties": {
           "drafts": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "format": "uuid",
+              "type": "string"
             },
             "title": "Drafts",
             "type": "array"
@@ -117,8 +216,7 @@
           },
           "reviews": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/History"
             },
             "title": "Reviews",
             "type": "array"
@@ -198,6 +296,84 @@
         "title": "Documents",
         "type": "object"
       },
+      "Draft": {
+        "properties": {
+          "abstention_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abstention Reason"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "input_revision": {
+            "title": "Input Revision",
+            "type": "integer"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string"
+          },
+          "model_name": {
+            "title": "Model Name",
+            "type": "string"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "required": [
+          "id",
+          "input_revision",
+          "mode",
+          "text",
+          "abstention_reason",
+          "state",
+          "model_name",
+          "run_id",
+          "created_at",
+          "sources"
+        ],
+        "title": "Draft",
+        "type": "object"
+      },
       "Evidence": {
         "properties": {
           "active": {
@@ -275,6 +451,68 @@
           }
         },
         "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "History": {
+        "properties": {
+          "actor_id": {
+            "format": "uuid",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "decision": {
+            "title": "Decision",
+            "type": "string"
+          },
+          "draft_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Draft Id"
+          },
+          "final_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Text"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "actor_id",
+          "decision",
+          "final_text",
+          "draft_id",
+          "reason",
+          "created_at"
+        ],
+        "title": "History",
         "type": "object"
       },
       "Hit": {
@@ -741,6 +979,30 @@
         "title": "Preview",
         "type": "object"
       },
+      "Receipt": {
+        "properties": {
+          "review_id": {
+            "format": "uuid",
+            "title": "Review Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "review_id",
+          "status",
+          "version"
+        ],
+        "title": "Receipt",
+        "type": "object"
+      },
       "Results": {
         "properties": {
           "items": {
@@ -755,6 +1017,50 @@
           "items"
         ],
         "title": "Results",
+        "type": "object"
+      },
+      "Source": {
+        "properties": {
+          "active": {
+            "title": "Active",
+            "type": "boolean"
+          },
+          "chunk_id": {
+            "format": "uuid",
+            "title": "Chunk Id",
+            "type": "string"
+          },
+          "excerpt": {
+            "title": "Excerpt",
+            "type": "string"
+          },
+          "heading": {
+            "title": "Heading",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chunk_id",
+          "excerpt",
+          "heading",
+          "title",
+          "revision",
+          "active",
+          "score"
+        ],
+        "title": "Source",
         "type": "object"
       },
       "Staged": {
@@ -1095,6 +1401,46 @@
           }
         },
         "summary": "Upload"
+      }
+    },
+    "/api/v1/drafts/{draft_id}": {
+      "get": {
+        "operationId": "draft_api_v1_drafts__draft_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "draft_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Draft Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Draft"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Draft"
       }
     },
     "/api/v1/jobs/{job_id}": {
@@ -1637,6 +1983,54 @@
         "summary": "Transition"
       }
     },
+    "/api/v1/tickets/{ticket_id}/corrections": {
+      "post": {
+        "operationId": "correction_api_v1_tickets__ticket_id__corrections_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Correction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Correction"
+      }
+    },
     "/api/v1/tickets/{ticket_id}/jobs": {
       "post": {
         "operationId": "submit_api_v1_tickets__ticket_id__jobs_post",
@@ -1759,6 +2153,68 @@
           }
         },
         "summary": "Message"
+      }
+    },
+    "/api/v1/tickets/{ticket_id}/reviews": {
+      "post": {
+        "operationId": "review_api_v1_tickets__ticket_id__reviews_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[!-~]+$",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review"
       }
     },
     "/health/live": {

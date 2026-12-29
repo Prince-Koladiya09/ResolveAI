@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { api, type Identity } from './api'
 import type { components } from './schema'
 import { label, time } from './Inbox'
+import { Review } from './Review'
+import { Correction } from './Correction'
 
 type Action = components['schemas']['Transition']['action']
 export function TicketView({user,id}:{user:Identity,id:string}) {
@@ -83,8 +85,10 @@ export function TicketView({user,id}:{user:Identity,id:string}) {
                 data.predictions.map(p => <div key={p.task}><strong>{label(p.task)} · {p.label}</strong>
                   <p>{p.reasons_json.join(' · ')}</p><aside>{p.model_name} · {time(p.created_at)}</aside></div>)}
             </div>
+            {status==='in_review' && <Correction ticket={data.ticket} user={user}/>}
           </article>
-          <article className="panel"><h2>Review</h2>
+          <Review data={data} user={user} refresh={()=>reload(n=>n+1)}/>
+          <article className="panel"><h2>Ticket actions</h2>
             {status === 'open' && <button disabled={busy} onClick={() => change('claim')}>Claim ticket</button>}
             {status === 'escalated' && <button disabled={busy} onClick={() => change('resume')}>Resume review</button>}
             {(status === 'open' || status === 'in_review') && <>

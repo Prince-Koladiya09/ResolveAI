@@ -4,6 +4,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from .review_types import History
+
 Status = Literal["open", "in_review", "escalated", "resolved"]
 Intent = Literal["billing", "refund", "delivery", "account", "technical", "other"]
 Priority = Literal["low", "medium", "high", "critical"]
@@ -94,5 +96,5 @@ class Detail(BaseModel):
     messages: list[Message]
     predictions: list[Prediction]
     jobs: list[Job]
-    drafts: list[dict]
-    reviews: list[dict]
+    drafts: list[UUID]
+    reviews: list[History]

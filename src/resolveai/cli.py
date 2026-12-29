@@ -11,6 +11,7 @@ from .config import Settings
 from .db import available, connect
 from .knowledge import index
 from .seed import seed_users
+from .smoke import smoke
 
 
 def reachable(url):
@@ -71,6 +72,9 @@ def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(required=True)
     commands.add_parser("doctor").set_defaults(run=doctor)
+    check = commands.add_parser("smoke")
+    check.add_argument("--profile", choices=["demo"], required=True)
+    check.set_defaults(run=smoke)
     seed = commands.add_parser("seed")
     seed.add_argument("--profile", choices=["demo"], required=True)
     seed.set_defaults(run=lambda settings: seed_users(settings, args.profile))

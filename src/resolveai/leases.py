@@ -14,7 +14,7 @@ def claim(engine):
                 text("""
             WITH candidate AS (
                 SELECT id FROM jobs WHERE attempts<3 AND
-                ((state='queued' AND next_run_at<=now()) OR (state='running' AND lease_until<=now()))
+                ((state='queued' AND (attempts=0 OR next_run_at<=now())) OR (state='running' AND lease_until<=now()))
                 ORDER BY next_run_at,id FOR UPDATE SKIP LOCKED LIMIT 1
             )
             UPDATE jobs j SET state='running',lease_token=gen_random_uuid(),lease_until=now()+interval '30 seconds',
