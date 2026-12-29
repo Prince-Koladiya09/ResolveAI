@@ -9,6 +9,7 @@ from resolveai.config import Settings
 from resolveai.db import connect
 from resolveai.knowledge import index
 from resolveai.leases import claim, fail, finish, heartbeat
+from resolveai.proposal import persist, prepare
 
 
 def unavailable(conn, job):
@@ -45,6 +46,9 @@ def process(engine, job):
             return finish(engine, job, lambda conn: index(conn, job.revision_id))
         if job.kind == "analyze":
             return finish(engine, job, lambda conn: unavailable(conn, job))
+        if job.kind == "draft":
+            proposal = prepare(engine, job)
+            return finish(engine, job, lambda conn: persist(conn, job, proposal))
         fail(engine, job, "service_unavailable", False)
     except ValueError:
         fail(engine, job, "invalid_input", False)
