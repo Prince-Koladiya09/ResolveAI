@@ -124,6 +124,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Runs */
+        get: operations["runs_api_v1_runs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detail */
+        get: operations["detail_api_v1_runs__run_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/search": {
         parameters: {
             query?: never;
@@ -454,6 +488,27 @@ export interface components {
             /** Text */
             text: string | null;
         };
+        /** Evaluation */
+        Evaluation: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Metrics */
+            metrics: {
+                [key: string]: unknown;
+            };
+            /** Release */
+            release: string | null;
+            /** Split */
+            split: string;
+        };
         /** Evidence */
         Evidence: {
             /** Active */
@@ -700,10 +755,93 @@ export interface components {
             /** Version */
             version: number;
         };
+        /** Report */
+        Report: {
+            /** Checksum */
+            checksum: string | null;
+            /** Commit Sha */
+            commit_sha: string;
+            /** Config Json */
+            config_json: {
+                [key: string]: unknown;
+            };
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Dataset Hash */
+            dataset_hash: string | null;
+            /** Evaluations */
+            evaluations: components["schemas"]["Evaluation"][];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Metrics Json */
+            metrics_json: {
+                [key: string]: unknown;
+            };
+            /** Model Name */
+            model_name: string;
+            /** Stage */
+            stage: string;
+            /** Task */
+            task: string;
+        };
         /** Results */
         Results: {
             /** Items */
             items: components["schemas"]["Hit"][];
+        };
+        /** Run */
+        Run: {
+            /** Checksum */
+            checksum: string | null;
+            /** Commit Sha */
+            commit_sha: string;
+            /** Config Json */
+            config_json: {
+                [key: string]: unknown;
+            };
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Dataset Hash */
+            dataset_hash: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Metrics Json */
+            metrics_json: {
+                [key: string]: unknown;
+            };
+            /** Model Name */
+            model_name: string;
+            /** Stage */
+            stage: string;
+            /** Task */
+            task: string;
+        };
+        /** Runs */
+        Runs: {
+            /** Abstentions */
+            abstentions: number;
+            /** Decisions */
+            decisions: {
+                [key: string]: number;
+            };
+            /** Drafts */
+            drafts: number;
+            /** Items */
+            items: components["schemas"]["Run"][];
+            /** Next Cursor */
+            next_cursor: string | null;
         };
         /** Source */
         Source: {
@@ -1053,6 +1191,69 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    runs_api_v1_runs_get: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Runs"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    detail_api_v1_runs__run_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Report"];
                 };
             };
             /** @description Validation Error */
