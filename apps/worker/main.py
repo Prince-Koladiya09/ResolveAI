@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from resolveai.config import Settings
 from resolveai.db import connect
+from resolveai.inference import classify, persist_predictions
 from resolveai.knowledge import index
 from resolveai.leases import claim, fail, finish, heartbeat
 from resolveai.proposal import persist, prepare
@@ -29,7 +30,7 @@ def unavailable(conn, job):
     )
 
 
-def process(engine, job):
+def process(engine, job, settings=None):
     def renew():
         while not done.wait(8):
             try:
@@ -45,6 +46,11 @@ def process(engine, job):
         if job.kind == "index":
             return finish(engine, job, lambda conn: index(conn, job.revision_id))
         if job.kind == "analyze":
+            outputs = classify(engine, job, settings or Settings())
+            if outputs:
+                return finish(
+                    engine, job, lambda conn: persist_predictions(conn, job, outputs)
+                )
             return finish(engine, job, lambda conn: unavailable(conn, job))
         if job.kind == "draft":
             proposal = prepare(engine, job)
@@ -61,12 +67,13 @@ def process(engine, job):
 
 
 def main():
-    engine = connect(Settings())
+    settings = Settings()
+    engine = connect(settings)
     while True:
         try:
             job = claim(engine)
             if job:
-                process(engine, job)
+                process(engine, job, settings)
             else:
                 time.sleep(0.5)
         except SQLAlchemyError:
