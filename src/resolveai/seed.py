@@ -3,6 +3,8 @@ from sqlalchemy import text
 from sqlalchemy.engine import make_url
 
 from .db import connect
+from .demo_policies import POLICIES
+from .knowledge import index, publish, stage
 
 
 def seed_users(settings, profile):
@@ -37,5 +39,20 @@ def seed_users(settings, profile):
                         "role": role,
                     },
                 )
+            conn.execute(text("SELECT pg_advisory_xact_lock(784300)"))
+            for slug, (title, body) in POLICIES.items():
+                if conn.scalar(
+                    text("SELECT id FROM documents WHERE slug=:slug"), {"slug": slug}
+                ):
+                    continue
+                if slug == "returns":
+                    obsolete = stage(
+                        conn,
+                        slug,
+                        title,
+                        "# Return eligibility\nUnused purchases may be returned within 14 days.",
+                    )
+                    publish(conn, index(conn, obsolete))
+                publish(conn, index(conn, stage(conn, slug, title, body)))
     finally:
         engine.dispose()
