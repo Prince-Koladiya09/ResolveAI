@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { Console } from './Console'
+import { Desk } from './Desk'
 import './style.css'
 
-createRoot(document.getElementById('root')!).render(<Console />)
+createRoot(document.getElementById('root')!).render(<Desk />)

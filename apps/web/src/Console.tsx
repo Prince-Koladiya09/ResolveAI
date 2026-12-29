@@ -22,7 +22,6 @@ export function Console() {
     }
   }, [attempt])
   return <main>
-    <header><b>R</b> ResolveAI</header>
     <section>
       <small>SUPPORT DESK</small>
       <h1>System status</h1>
