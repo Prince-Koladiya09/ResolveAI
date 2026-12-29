@@ -190,8 +190,15 @@ def detail(ticket_id: UUID, actor: Identity = Authenticated, conn=DB) -> Detail:
            WHERE p.ticket_id=:id AND p.input_revision=:message_revision ORDER BY p.task,p.created_at DESC,p.id DESC"""),
         jobs=rows("""SELECT id AS job_id,kind,state,result_id,error_code FROM jobs
           WHERE ticket_id=:id AND input_revision=:message_revision ORDER BY created_at DESC LIMIT 10"""),
-        drafts=[],
-        reviews=[],
+        drafts=[
+            r.id
+            for r in rows(
+                "SELECT id FROM drafts WHERE ticket_id=:id AND input_revision=:message_revision ORDER BY created_at DESC"
+            )
+        ],
+        reviews=rows(
+            "SELECT * FROM reviews WHERE ticket_id=:id ORDER BY created_at DESC"
+        ),
     )
 
 
@@ -269,6 +276,12 @@ def message(
             UPDATE jobs SET state='superseded',lease_until=NULL,lease_token=NULL
             WHERE ticket_id=:id AND state IN ('running','queued')
         """),
+            ticket,
+        )
+        conn.execute(
+            text(
+                "UPDATE drafts SET state='superseded' WHERE ticket_id=:id AND state IN ('proposed','abstained')"
+            ),
             ticket,
         )
         audit(
