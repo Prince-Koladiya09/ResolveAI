@@ -1,0 +1,13 @@
+source: niwssa/customer-chat-customized
+revision: f35cc47645de506e05adbbbf5abc83430089c64d
+url: https://huggingface.co/datasets/niwssa/customer-chat-customized/resolve/f35cc47645de506e05adbbbf5abc83430089c64d/data/train-00000-of-00001.parquet
+raw_sha256: d296861943914f3108e86ad2e4885133fa962e2486a81d3880802b0c808b0fc9
+input: data/raw/customer-turns.csv
+output: artifacts/sentiment
+seed: 42
+text: text
+label: label
+mapping:
+  neutral: [Neutral]
+  negative: [Negative]
+  positive: [Positive]

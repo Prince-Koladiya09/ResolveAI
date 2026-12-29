@@ -27,6 +27,7 @@ dev = [
     "ruff>=0.14,<1",
 ]
 training = [
+    "duckdb==2.0.1",
     "scikit-learn>=1.9.1",
     "threadpoolctl>=3.8.0",
 ]
