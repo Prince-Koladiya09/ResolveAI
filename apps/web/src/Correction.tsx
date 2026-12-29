@@ -7,7 +7,7 @@ const labels = {
   priority:['low','medium','high','critical'],
   sentiment:['negative','neutral','positive']
 }
-export function Correction({ticket,user}:{ticket:components['schemas']['Ticket'],user:Identity}) {
+export function Correction({ticket,user,refresh}:{ticket:components['schemas']['Ticket'],user:Identity,refresh:()=>void}) {
   const [task,choose] = useState<keyof typeof labels>('intent')
   const [result,report] = useState('')
   return <details>
@@ -22,6 +22,7 @@ export function Correction({ticket,user}:{ticket:components['schemas']['Ticket']
         })
         if (!response.ok) throw Error()
         report('Correction recorded for review.')
+        refresh()
       } catch { report('Could not save this correction.') }
     }}>
       <label>Prediction<select value={task} onChange={e=>choose(e.target.value as keyof typeof labels)}>

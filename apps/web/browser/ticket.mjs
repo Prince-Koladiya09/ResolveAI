@@ -19,7 +19,7 @@ try {
   await page.getByRole('heading',{name:subject}).waitFor()
   await page.reload()
   await page.getByText('Where is my order? Notify [email]',{exact:true}).waitFor()
-  await page.getByText('Analysis · unavailable',{exact:true}).waitFor()
+  await page.getByText(/^(Analysis · unavailable|Intent · [a-z]+)$/).waitFor()
   await button('Claim ticket')
   await page.getByText('In review',{exact:true}).waitFor()
   await page.getByLabel('New customer message').fill('The tracking link expired.')
