@@ -102,4 +102,14 @@ def activate(settings, run_id):
             run,
         )
         conn.execute(text("UPDATE runs SET stage='active' WHERE id=:id"), run)
+        if settings.profile == "demo":
+            conn.execute(
+                text("""
+                INSERT INTO jobs(ticket_id,input_revision,kind,dedupe_key)
+                SELECT id,message_revision,'analyze',concat('activate-',cast(:id as text),'-',id)
+                FROM tickets WHERE customer_ref LIKE 'demo-%' AND status='open'
+                ON CONFLICT(dedupe_key) DO NOTHING
+            """),
+                run,
+            )
     engine.dispose()
