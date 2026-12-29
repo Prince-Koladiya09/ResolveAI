@@ -39,6 +39,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/drafts/{draft_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Draft */
+        get: operations["draft_api_v1_drafts__draft_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/jobs/{job_id}": {
         parameters: {
             query?: never;
@@ -194,6 +211,23 @@ export interface paths {
         patch: operations["transition_api_v1_tickets__ticket_id__patch"];
         trace?: never;
     };
+    "/api/v1/tickets/{ticket_id}/corrections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Correction */
+        post: operations["correction_api_v1_tickets__ticket_id__corrections_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tickets/{ticket_id}/jobs": {
         parameters: {
             query?: never;
@@ -222,6 +256,23 @@ export interface paths {
         put?: never;
         /** Message */
         post: operations["message_api_v1_tickets__ticket_id__messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tickets/{ticket_id}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Review */
+        post: operations["review_api_v1_tickets__ticket_id__reviews_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -295,6 +346,20 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** Correction */
+        Correction: {
+            /** Corrected Label */
+            corrected_label: string;
+            /** Input Revision */
+            input_revision: number;
+            /** Rationale */
+            rationale: string;
+            /**
+             * Task
+             * @enum {string}
+             */
+            task: "intent" | "priority" | "sentiment";
+        };
         /** Created */
         Created: {
             /**
@@ -304,12 +369,26 @@ export interface components {
             analysis_job_id: string;
             ticket: components["schemas"]["Ticket"];
         };
+        /** Decision */
+        Decision: {
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "approve" | "edit_approve" | "reject" | "manual_approve";
+            /** Draft Id */
+            draft_id?: string | null;
+            /** Expected Version */
+            expected_version: number;
+            /** Final Text */
+            final_text?: string | null;
+            /** Reason */
+            reason?: string | null;
+        };
         /** Detail */
         Detail: {
             /** Drafts */
-            drafts: {
-                [key: string]: unknown;
-            }[];
+            drafts: string[];
             /** Jobs */
             jobs: components["schemas"]["Job"][];
             /** Messages */
@@ -317,9 +396,7 @@ export interface components {
             /** Predictions */
             predictions: components["schemas"]["Prediction"][];
             /** Reviews */
-            reviews: {
-                [key: string]: unknown;
-            }[];
+            reviews: components["schemas"]["History"][];
             ticket: components["schemas"]["Ticket"];
         };
         /** Document */
@@ -342,6 +419,38 @@ export interface components {
             items: components["schemas"]["Document"][];
             /** Next Cursor */
             next_cursor: string | null;
+        };
+        /** Draft */
+        Draft: {
+            /** Abstention Reason */
+            abstention_reason: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Input Revision */
+            input_revision: number;
+            /** Mode */
+            mode: string;
+            /** Model Name */
+            model_name: string;
+            /**
+             * Run Id
+             * Format: uuid
+             */
+            run_id: string;
+            /** Sources */
+            sources: components["schemas"]["Source"][];
+            /** State */
+            state: string;
+            /** Text */
+            text: string | null;
         };
         /** Evidence */
         Evidence: {
@@ -373,6 +482,27 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** History */
+        History: {
+            /**
+             * Actor Id
+             * Format: uuid
+             */
+            actor_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Decision */
+            decision: string;
+            /** Draft Id */
+            draft_id: string | null;
+            /** Final Text */
+            final_text: string | null;
+            /** Reason */
+            reason: string | null;
         };
         /** Hit */
         Hit: {
@@ -549,10 +679,42 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** Receipt */
+        Receipt: {
+            /**
+             * Review Id
+             * Format: uuid
+             */
+            review_id: string;
+            /** Status */
+            status: string;
+            /** Version */
+            version: number;
+        };
         /** Results */
         Results: {
             /** Items */
             items: components["schemas"]["Hit"][];
+        };
+        /** Source */
+        Source: {
+            /** Active */
+            active: boolean;
+            /**
+             * Chunk Id
+             * Format: uuid
+             */
+            chunk_id: string;
+            /** Excerpt */
+            excerpt: string;
+            /** Heading */
+            heading: string;
+            /** Revision */
+            revision: number;
+            /** Score */
+            score: number;
+            /** Title */
+            title: string;
         };
         /** Staged */
         Staged: {
@@ -732,6 +894,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Staged"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    draft_api_v1_drafts__draft_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                draft_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Draft"];
                 };
             };
             /** @description Validation Error */
@@ -1084,6 +1277,41 @@ export interface operations {
             };
         };
     };
+    correction_api_v1_tickets__ticket_id__corrections_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Correction"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     submit_api_v1_tickets__ticket_id__jobs_post: {
         parameters: {
             query?: never;
@@ -1145,6 +1373,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Added"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_api_v1_tickets__ticket_id__reviews_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Decision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
                 };
             };
             /** @description Validation Error */
