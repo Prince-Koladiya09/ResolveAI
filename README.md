@@ -20,9 +20,9 @@ Use `docker compose down` to stop services while retaining the database.
 
 Sign in as the agent, create a ticket with “My card was charged twice. Both charges are posted.” and claim it. Request a draft, open the source and compare the excerpt with the active revision. Rewrite it for the customer, check the confirmation box and approve locally. ResolveAI stores the decision without sending a message. A manual approval requires a reason.
 
-The extractive workflow uses policy text verbatim. It can include internal guidance, so check suitability before approval. Confidence and trained predictions are unavailable in this release. Administrators can upload, inspect, activate and retire revisions under Knowledge. Use the same title and slug when replacing a policy.
+The extractive workflow uses policy text verbatim. It can include internal guidance, so check suitability before approval. Trained intent predictions require a promoted artifact. Administrators can upload, inspect, activate and retire revisions under Knowledge. Use the same title and slug when replacing a policy.
 
-Run `docker compose exec api python -m resolveai.cli smoke --profile demo` to create and resolve one synthetic billing ticket with an audit trail. Browser checks from apps/web are `node browser/session.mjs`, `node browser/ticket.mjs`, `node browser/knowledge.mjs` and `node browser/review.mjs`. They leave synthetic records in the demo database.
+Run `docker compose exec api python -m resolveai.cli smoke --profile demo` to create and resolve one synthetic billing ticket with an audit trail. Browser checks from apps/web are `node browser/session.mjs`, `node browser/ticket.mjs`, `node browser/knowledge.mjs`, `node browser/review.mjs` and `node browser/evaluation.mjs`. They leave synthetic records in the demo database.
 
 ## Development
 
@@ -71,3 +71,9 @@ Run `docker compose exec -T worker python -m evaluation.generation` to exercise 
 ## Intent model
 
 With Compose running, train locally using `uv run --locked --group training python -m resolveai.cli train --task intent --config configs/intent.yaml`. Inspect reports/intent-validation.json and compare against [the baseline](reports/intent.md). The CLI registers a candidate. After review, use `uv run python -m resolveai.cli activate --run RUN_UUID` with the printed identifier. The worker reads checksummed JSON from artifacts/models via a read-only bind mount. Activation requeues open synthetic cases. Keep artifacts with the database across restarts.
+
+### Evaluation
+
+Use `uv run --locked python -m resolveai.cli evaluate --run <uuid> --split validation` with locally prepared splits and artifacts. Compare runs in the admin console on the same task and dataset. Import aggregate reports into ignored local MLflow storage with `uv run --locked --group tracking python -m scripts.track`.
+
+After selection, use `uv run --locked python -m resolveai.cli freeze --run <uuid> --release v1 --reason "<selection rationale>"`. The one-time holdout command is `uv run --locked python -m resolveai.cli evaluate --run <uuid> --split test --release v1 --final`. Reserve it for final evaluation. Human generation ratings remain pending under [the blind review protocol](docs/BLIND_REVIEW.md).
