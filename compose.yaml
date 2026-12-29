@@ -31,6 +31,7 @@ services:
       timeout: 5s
       retries: 10
   worker:
+    volumes: ["./artifacts/models:/srv/artifacts/models:ro"]
     image: resolveai-api
     pull_policy: never
     command: ["python", "-m", "apps.worker.main"]

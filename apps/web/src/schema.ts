@@ -639,6 +639,8 @@ export interface components {
         Prediction: {
             /** Confidence */
             confidence: number | null;
+            /** Corrected Label */
+            corrected_label: string | null;
             /**
              * Created At
              * Format: date-time
@@ -650,6 +652,11 @@ export interface components {
             model_name: string;
             /** Reasons Json */
             reasons_json: string[];
+            /**
+             * Run Id
+             * Format: uuid
+             */
+            run_id: string;
             /** Task */
             task: string;
         };

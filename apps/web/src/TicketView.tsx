@@ -83,9 +83,10 @@ export function TicketView({user,id}:{user:Identity,id:string}) {
             <div role="status">
               {job && job.state !== 'succeeded' ? 'Analysis ' + job.state :
                 data.predictions.map(p => <div key={p.task}><strong>{label(p.task)} · {p.label}</strong>
-                  <p>{p.reasons_json.join(' · ')}</p><aside>{p.model_name} · {time(p.created_at)}</aside></div>)}
+                  {p.corrected_label && <p>Agent correction · <strong>{p.corrected_label}</strong></p>}
+                  <p>{p.reasons_json.join(' · ')}</p><aside>{p.model_name} · {p.run_id.slice(0,8)} · {time(p.created_at)}</aside></div>)}
             </div>
-            {status==='in_review' && <Correction ticket={data.ticket} user={user}/>}
+            {status==='in_review' && <Correction ticket={data.ticket} user={user} refresh={()=>reload(n=>n+1)}/>}
           </article>
           <Review data={data} user={user} refresh={()=>reload(n=>n+1)}/>
           <article className="panel"><h2>Ticket actions</h2>

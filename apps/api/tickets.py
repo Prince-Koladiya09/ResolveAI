@@ -186,8 +186,14 @@ def detail(ticket_id: UUID, actor: Identity = Authenticated, conn=DB) -> Detail:
     return Detail(
         ticket=ticket,
         messages=rows("SELECT * FROM messages WHERE ticket_id=:id ORDER BY sequence"),
-        predictions=rows("""SELECT DISTINCT ON (p.task) p.*,r.model_name FROM predictions p JOIN runs r ON r.id=p.run_id
-           WHERE p.ticket_id=:id AND p.input_revision=:message_revision ORDER BY p.task,p.created_at DESC,p.id DESC"""),
+        predictions=rows("""SELECT DISTINCT ON (p.task) p.*,r.model_name,
+           (SELECT corrected_label FROM corrections WHERE ticket_id=p.ticket_id AND task=p.task
+             AND input_revision=p.input_revision ORDER BY created_at DESC LIMIT 1) AS corrected_label
+           FROM predictions p JOIN runs r ON r.id=p.run_id
+           WHERE p.ticket_id=:id AND p.input_revision=:message_revision AND p.job_id=(
+             SELECT id FROM jobs WHERE ticket_id=:id AND input_revision=:message_revision
+             AND kind='analyze' AND state='succeeded' ORDER BY created_at DESC,id DESC LIMIT 1)
+           ORDER BY p.task,p.created_at DESC,p.id DESC"""),
         jobs=rows("""SELECT id AS job_id,kind,state,result_id,error_code FROM jobs
           WHERE ticket_id=:id AND input_revision=:message_revision ORDER BY created_at DESC LIMIT 10"""),
         drafts=[

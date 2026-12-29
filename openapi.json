@@ -864,6 +864,17 @@
             ],
             "title": "Confidence"
           },
+          "corrected_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Corrected Label"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
@@ -884,12 +895,19 @@
             "title": "Reasons Json",
             "type": "array"
           },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          },
           "task": {
             "title": "Task",
             "type": "string"
           }
         },
         "required": [
+          "run_id",
+          "corrected_label",
           "task",
           "label",
           "confidence",

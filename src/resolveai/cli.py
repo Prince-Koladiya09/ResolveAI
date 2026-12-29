@@ -69,10 +69,25 @@ def index_revision(settings, revision):
         engine.dispose()
 
 
+def run_training(settings, args):
+    from .training import train
+
+    train(settings, args.task, args.config)
+
+
 def main():
+    from .inference import activate
+
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(required=True)
     commands.add_parser("doctor").set_defaults(run=doctor)
+    training = commands.add_parser("train")
+    training.add_argument("--task", choices=["intent", "sentiment"], required=True)
+    training.add_argument("--config", required=True)
+    training.set_defaults(run=lambda settings: run_training(settings, args))
+    promote = commands.add_parser("activate")
+    promote.add_argument("--run", dest="run_id", type=UUID, required=True)
+    promote.set_defaults(run=lambda settings: activate(settings, args.run_id))
     data = commands.add_parser("prepare")
     data.add_argument("--config", required=True)
     data.set_defaults(run=lambda settings: prepare(args.config) and 0)
