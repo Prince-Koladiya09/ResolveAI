@@ -1,0 +1,188 @@
+[
+  {
+    "id": 1,
+    "subject": "Two card entries",
+    "message": "My card was charged twice for order A123. I already reported this yesterday.",
+    "unsupported": false
+  },
+  {
+    "id": 2,
+    "subject": "Pending or posted",
+    "message": "One card charge is pending and another is posted. What now?",
+    "unsupported": false
+  },
+  {
+    "id": 3,
+    "subject": "Duplicate debit",
+    "message": "Both debits posted and I can't get an answer.",
+    "unsupported": false
+  },
+  {
+    "id": 4,
+    "subject": "Billing review",
+    "message": "Please investigate duplicate charges on my card.",
+    "unsupported": false
+  },
+  {
+    "id": 5,
+    "subject": "Second complaint",
+    "message": "I reported this twice. Both charges are posted!",
+    "unsupported": false
+  },
+  {
+    "id": 6,
+    "subject": "Return request",
+    "message": "I want to return an unused sweater. Can I get a refund?",
+    "unsupported": false
+  },
+  {
+    "id": 7,
+    "subject": "Return window",
+    "message": "How many days after delivery can I return unused purchases?",
+    "unsupported": false
+  },
+  {
+    "id": 8,
+    "subject": "Opened package",
+    "message": "I opened the box. Is my purchase eligible for return?",
+    "unsupported": false
+  },
+  {
+    "id": 9,
+    "subject": "Wrong size",
+    "message": "Please refund the order. The jacket does not fit.",
+    "unsupported": false
+  },
+  {
+    "id": 10,
+    "subject": "Refund or billing",
+    "message": "I thought it was a duplicate payment but I want a return instead.",
+    "unsupported": false
+  },
+  {
+    "id": 11,
+    "subject": "Late parcel",
+    "message": "My parcel is late and the tracking scan hasn't moved.",
+    "unsupported": false
+  },
+  {
+    "id": 12,
+    "subject": "Tracking unavailable",
+    "message": "Where is my shipment? The link won't load.",
+    "unsupported": false
+  },
+  {
+    "id": 13,
+    "subject": "No delivery",
+    "message": "The courier says delivered but I received nothing.",
+    "unsupported": false
+  },
+  {
+    "id": 14,
+    "subject": "Missing parcel",
+    "message": "My delivery is missing. Can the delivery team look?",
+    "unsupported": false
+  },
+  {
+    "id": 15,
+    "subject": "Shipping delay",
+    "message": "It says on time but it's a week late.",
+    "unsupported": false
+  },
+  {
+    "id": 16,
+    "subject": "Unexpected login",
+    "message": "Someone else signed into my account without permission.",
+    "unsupported": false
+  },
+  {
+    "id": 17,
+    "subject": "Account takeover",
+    "message": "My account has been taken over. Help!",
+    "unsupported": false
+  },
+  {
+    "id": 18,
+    "subject": "Login warning",
+    "message": "I saw an unauthorized login yesterday.",
+    "unsupported": false
+  },
+  {
+    "id": 19,
+    "subject": "Security question",
+    "message": "Should I share my verification code to confirm an order?",
+    "unsupported": false
+  },
+  {
+    "id": 20,
+    "subject": "Reset trouble",
+    "message": "I cant reset my passwrod.",
+    "unsupported": false
+  },
+  {
+    "id": 21,
+    "subject": "Checkout error",
+    "message": "Checkout fails every time I click pay.",
+    "unsupported": false
+  },
+  {
+    "id": 22,
+    "subject": "Payment screen stuck",
+    "message": "My browser freezes at checkout.",
+    "unsupported": false
+  },
+  {
+    "id": 23,
+    "subject": "Blank screen",
+    "message": "I see a blank page when I try to complete checkout.",
+    "unsupported": false
+  },
+  {
+    "id": 24,
+    "subject": "Error after payment",
+    "message": "The card was charged but checkout showed an error.",
+    "unsupported": false
+  },
+  {
+    "id": 25,
+    "subject": "Browser problem",
+    "message": "Which browser version should I include in my report?",
+    "unsupported": false
+  },
+  {
+    "id": 26,
+    "subject": "Lifetime cover",
+    "message": "Does this have a lifetime guarantee?",
+    "unsupported": true
+  },
+  {
+    "id": 27,
+    "subject": "Gift wrapping",
+    "message": "Can you wrap my order for a birthday?",
+    "unsupported": true
+  },
+  {
+    "id": 28,
+    "subject": "Student pricing",
+    "message": "Is there a student discount?",
+    "unsupported": true
+  },
+  {
+    "id": 29,
+    "subject": "Recycling",
+    "message": "Do you recycle used electronics?",
+    "unsupported": true
+  },
+  {
+    "id": 30,
+    "subject": "Wholesale",
+    "message": "Can I place a wholesale order for my business?",
+    "unsupported": true
+  },
+  {
+    "id": 31,
+    "subject": "Opening hours",
+    "message": "When is the support desk open?",
+    "unsupported": false
+  }
+]
