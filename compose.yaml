@@ -1,5 +1,11 @@
 name: resolveai
 services:
+  qdrant:
+    profiles: ["dense"]
+    image: qdrant/qdrant:v1.15.5@sha256:0fb8897412abc81d1c0430a899b9a81eb8328aa634e7242d1bc804c1fe8fe863
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes: [vectors:/qdrant/storage]
   db:
     image: postgres:16-alpine
     environment:
@@ -31,12 +37,17 @@ services:
       timeout: 5s
       retries: 10
   worker:
-    volumes: ["./artifacts/models:/srv/artifacts/models:ro"]
+    volumes:
+      - ./artifacts/models:/srv/artifacts/models:ro
+      - ./artifacts/retrieval:/srv/artifacts/retrieval:ro
+      - ./evaluation:/srv/evaluation:ro
     image: resolveai-api
     pull_policy: never
     command: ["python", "-m", "apps.worker.main"]
     env_file: .env
     environment:
+      QDRANT_URL: http://qdrant:6333
+      DENSE_ENABLED: ${DENSE_ENABLED:-false}
       DATABASE_URL: postgresql+psycopg://resolveai:${POSTGRES_PASSWORD}@db/resolveai_demo
     depends_on:
       api:
@@ -53,4 +64,5 @@ services:
       api:
         condition: service_healthy
 volumes:
+  vectors:
   pgdata:

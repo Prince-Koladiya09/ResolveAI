@@ -11,12 +11,14 @@ try {
   await page.getByLabel('Email address').fill('agent@resolveai.test')
   await page.getByLabel('Password').fill(process.env.DEMO_AGENT_PASSWORD)
   await button('Sign in')
-  const subject = 'Order inquiry ' + crypto.randomUUID().slice(0,8)
+  // Exercise subject redaction explicitly. Keep the unique search key alphabetic.
+  const key = crypto.randomUUID().slice(0,8).replace(/\d/g, d => 'ghijklmnop'[Number(d)])
+  const subject = 'Order inquiry ' + key
   await button('+ New ticket')
-  await page.getByLabel('Subject').fill(subject)
+  await page.getByLabel('Subject').fill(subject + ' 15104619')
   await page.getByLabel('Customer message').fill('Where is my order? Notify test@example.org')
   await button('Create ticket')
-  await page.getByRole('heading',{name:subject}).waitFor()
+  await page.getByRole('heading',{name:subject + ' [phone]',exact:true}).waitFor()
   await page.reload()
   await page.getByText('Where is my order? Notify [email]',{exact:true}).waitFor()
   await page.getByText(/^(Analysis · unavailable|Intent · [a-z]+)$/).waitFor()

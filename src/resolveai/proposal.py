@@ -20,9 +20,13 @@ def extract(query, hits, mode="extractive"):
     qualified = []
     for hit in hits:
         overlap = words & set(terms(hit["heading"] + " " + hit["text"]))
-        if len(overlap) >= 2 or words & set(terms(hit["heading"])):
+        if (
+            hit.get("retriever") == "hybrid-reranked"
+            or len(overlap) >= 2
+            or words & set(terms(hit["heading"]))
+        ):
             qualified.append(hit)
-    if not qualified or re.search(r"\blifetime guarantee\b", query, re.IGNORECASE):
+    if not qualified:
         return Proposal(mode, [], reason="No current policy found")
     top = qualified[0]
     related = [r for r in qualified if r["heading"].lower() == top["heading"].lower()]
@@ -87,7 +91,13 @@ def persist(conn, job, proposal):
         proposal = Proposal(
             "extractive", [], reason="Policy changed. Request a new suggestion."
         )
-    config = {"retriever": "bm25", "limit": 20, "mode": proposal.mode}
+    config = {
+        "retriever": proposal.sources[0].get("retriever", "bm25")
+        if proposal.sources
+        else "none",
+        "limit": 20,
+        "mode": proposal.mode,
+    }
     run = conn.scalar(
         text("""
         INSERT INTO runs(task,model_name,stage,commit_sha,config_json)

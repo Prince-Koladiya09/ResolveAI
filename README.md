@@ -58,4 +58,10 @@ uv run python -m resolveai.cli prepare --config configs/data.yaml
 
 The importer aborts on unexpected checksums or malformed records. Keep data/raw and artifacts local. The demo service and CI require neither a download nor training.
 
+## Optional dense profile
+
+Use `uv run python -m resolveai.networks` from the root for the two explicit model downloads. Set DENSE_ENABLED=true and COMPOSE_PROFILES=dense in the private .env file, then run `docker compose --profile dense up -d --build --wait`. The profile keeps Qdrant on the Compose network. Use `docker compose exec worker python -m evaluation.retrieval` for the disposable benchmark with the original six demo policies. See [retrieval results](reports/retrieval.md). Remove COMPOSE_PROFILES and set DENSE_ENABLED=false for lexical-only operation.
+
+## Intent model
+
 With Compose running, train locally using `uv run --locked --group training python -m resolveai.cli train --task intent --config configs/intent.yaml`. Inspect reports/intent-validation.json and compare against [the baseline](reports/intent.md). The CLI registers a candidate. After review, use `uv run python -m resolveai.cli activate --run RUN_UUID` with the printed identifier. The worker reads checksummed JSON from artifacts/models via a read-only bind mount. Activation requeues open synthetic cases. Keep artifacts with the database across restarts.
