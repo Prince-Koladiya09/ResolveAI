@@ -1,0 +1,7 @@
+services:
+  worker:
+    environment:
+      MODEL_ID: ${EXERCISE_MODEL:-}
+      GENERATION_TIMEOUT: "0.001"
+      DENSE_ENABLED: "true"
+      QDRANT_URL: http://127.0.0.1:1
