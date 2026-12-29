@@ -104,6 +104,13 @@ def test_lease_recovery(agent):
     assert process(engine, new)
     result = agent.get(path + "/" + target).json()
     assert result["predictions"][0]["label"] == "unavailable"
+    assert result["escalation_probability"] is None
+    assert {p["task"] for p in result["predictions"]} == {
+        "intent",
+        "priority",
+        "sentiment",
+    }
+    assert all(p["confidence"] is None for p in result["predictions"])
     assert result["jobs"][0]["state"] == "succeeded"
 
 

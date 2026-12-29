@@ -86,6 +86,7 @@ export function TicketView({user,id}:{user:Identity,id:string}) {
                   {p.corrected_label && <p>Agent correction · <strong>{p.corrected_label}</strong></p>}
                   <p>{p.reasons_json.join(' · ')}</p><aside>{p.model_name} · {p.run_id.slice(0,8)} · {time(p.created_at)}</aside></div>)}
             </div>
+            <p>Escalation likelihood · {data.escalation_probability == null ? 'Unavailable' : (data.escalation_probability*100).toFixed(1)+'%'}</p>
             {status==='in_review' && <Correction ticket={data.ticket} user={user} refresh={()=>reload(n=>n+1)}/>}
           </article>
           <Review data={data} user={user} refresh={()=>reload(n=>n+1)}/>

@@ -94,6 +94,7 @@ class Prediction(BaseModel):
 
 
 class Detail(BaseModel):
+    escalation_probability: float | None = None
     ticket: Ticket
     messages: list[Message]
     predictions: list[Prediction]

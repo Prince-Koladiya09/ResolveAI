@@ -193,6 +193,17 @@
             "title": "Drafts",
             "type": "array"
           },
+          "escalation_probability": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Escalation Probability"
+          },
           "jobs": {
             "items": {
               "$ref": "#/components/schemas/Job"
