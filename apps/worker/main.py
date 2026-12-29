@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from resolveai.config import Settings
 from resolveai.db import connect
+from resolveai.dense import retrieve
 from resolveai.inference import classify, persist_predictions
 from resolveai.knowledge import index
 from resolveai.leases import claim, fail, finish, heartbeat
@@ -53,7 +54,12 @@ def process(engine, job, settings=None):
                 )
             return finish(engine, job, lambda conn: unavailable(conn, job))
         if job.kind == "draft":
-            proposal = prepare(engine, job)
+            dense = None
+            if settings and settings.dense_enabled:
+                from functools import partial
+
+                dense = partial(retrieve, engine, settings)
+            proposal = prepare(engine, job, dense=dense)
             return finish(engine, job, lambda conn: persist(conn, job, proposal))
         fail(engine, job, "service_unavailable", False)
     except ValueError:
