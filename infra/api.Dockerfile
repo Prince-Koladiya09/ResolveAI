@@ -5,6 +5,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project
 COPY src src
 COPY apps/api apps/api
+COPY alembic.ini .
 RUN uv sync --locked --no-dev && useradd --create-home desk
 ENV PATH="/srv/.venv/bin:${PATH}" PYTHONDONTWRITEBYTECODE=1
 USER desk
