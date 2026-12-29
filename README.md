@@ -18,6 +18,12 @@ Use `docker compose down` to stop services while retaining the database.
 
 ## Development
 
+Sign in with agent@resolveai.test or admin@resolveai.test using the corresponding DEMO_AGENT_PASSWORD or DEMO_ADMIN_PASSWORD from your local .env. Seeding preserves existing passwords. Only use this Compose configuration for local demo data.
+
+From the root use `uv run alembic upgrade head` and `uv run python -m resolveai.cli seed --profile demo` for manual setup against the running database. Compose runs both at API startup. Tests require this local database service and create a disposable database with an independent schema.
+
+After changing routes run `uv run python -m scripts.schema` then `npm run generate --prefix apps/web`. To test session persistence from apps/web use `npx playwright install chromium --only-shell` then `node browser/session.mjs`.
+
 Install uv 0.9.17 and Node 22.12+ or 24. With the demo running, use:
 
 ```sh
