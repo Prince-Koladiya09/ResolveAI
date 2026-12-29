@@ -87,6 +87,7 @@ export function TicketView({user,id}:{user:Identity,id:string}) {
                   <p>{p.reasons_json.join(' · ')}</p><aside>{p.model_name} · {p.run_id.slice(0,8)} · {time(p.created_at)}</aside></div>)}
             </div>
             <p>Escalation likelihood · {data.escalation_probability == null ? 'Unavailable' : (data.escalation_probability*100).toFixed(1)+'%'}</p>
+            {data.escalation_probability == null && <aside>Priority follows service rules. No calibrated escalation model is active.</aside>}
             {status==='in_review' && <Correction ticket={data.ticket} user={user} refresh={()=>reload(n=>n+1)}/>}
           </article>
           <Review data={data} user={user} refresh={()=>reload(n=>n+1)}/>
