@@ -389,6 +389,8 @@ export interface components {
         Detail: {
             /** Drafts */
             drafts: string[];
+            /** Escalation Probability */
+            escalation_probability?: number | null;
             /** Jobs */
             jobs: components["schemas"]["Job"][];
             /** Messages */
