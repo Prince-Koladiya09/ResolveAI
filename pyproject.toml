@@ -21,6 +21,11 @@ dependencies = [
 ]
 
 [dependency-groups]
+dense = [
+    "numpy>=2.4.6",
+    "onnxruntime>=1.32.0",
+    "tokenizers==0.22.2",
+]
 dev = [
     "httpx2>=2.18.4",
     "pytest>=8,<10",
