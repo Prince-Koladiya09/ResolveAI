@@ -118,10 +118,8 @@ def fit(train, validation, task, seed):
                     "error": float(np.mean(labels[mask] != truth[mask])),
                 }
             )
-    selected = next(
-        (v for v in frontier if v["error"] <= 0.03),
-        min(frontier, key=lambda v: v["error"]),
-    )
+    eligible = [point for point in frontier if point["coverage"] >= 0.9]
+    selected = min(eligible or frontier, key=lambda v: (v["error"], -v["coverage"]))
     payload["threshold"] = selected["threshold"]
     return payload, {
         "candidates": results,

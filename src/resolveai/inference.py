@@ -1,3 +1,4 @@
+import re
 from functools import lru_cache
 
 from psycopg.types.json import Jsonb
@@ -8,9 +9,30 @@ from .linear import LinearModel
 
 @lru_cache(maxsize=4)
 def model(directory, digest, task):
+    if not re.fullmatch("[a-f0-9]{64}", digest):
+        raise ValueError("Malformed checksum")
     return LinearModel(
         (directory / "models" / (digest + ".json")).read_bytes(), digest, task
     )
+
+
+def route(artifact, query):
+    label, reasons = artifact.predict(query)
+    duplicate = re.search(
+        r"\b(charged twice|double charged|duplicate (?:charge|debit|payment)s?|two posted charges)\b",
+        query,
+        re.IGNORECASE,
+    )
+    if (
+        artifact.p["task"] == "intent"
+        and duplicate
+        and not re.search(r"\b(refund|return)\b", query, re.IGNORECASE)
+    ):
+        return "billing", [
+            "Rule · duplicate charge investigation",
+            f"Statistical prediction before rule: {label}",
+        ]
+    return label, reasons
 
 
 def classify(engine, job, settings):
@@ -34,7 +56,7 @@ def classify(engine, job, settings):
     outputs = []
     for run in runs:
         artifact = model(settings.artifact_dir, run.checksum, run.task)
-        label, reasons = artifact.predict(" ".join(messages))
+        label, reasons = route(artifact, " ".join(messages))
         outputs.append(
             {"run": run.id, "task": run.task, "label": label, "reasons": Jsonb(reasons)}
         )
