@@ -49,3 +49,4 @@ jobs:
           node browser/ticket.mjs
           node browser/knowledge.mjs
           node browser/review.mjs
+          node browser/evaluation.mjs

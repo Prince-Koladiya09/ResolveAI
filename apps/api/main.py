@@ -9,6 +9,7 @@ from .auth import router
 from .errors import install_errors
 from .knowledge import router as knowledge
 from .reviews import router as reviews
+from .runs import router as runs
 from .tickets import router as tickets
 
 
@@ -30,6 +31,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(router)
     app.include_router(tickets)
     app.include_router(reviews)
+    app.include_router(runs)
     app.include_router(knowledge)
 
     @app.get("/health/live")

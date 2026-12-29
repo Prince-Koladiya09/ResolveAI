@@ -2,10 +2,12 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { api, type Identity } from './api'
 import { Inbox } from './Inbox'
 import { Knowledge } from './Knowledge'
+import { Evaluation } from './Evaluation'
 
 export function Desk() {
   const [user, setUser] = useState<Identity>()
   const [knowledge, setKnowledge] = useState(false)
+  const [evaluation, setEvaluation] = useState(false)
   const [busy, setBusy] = useState(true)
   const [error, setError] = useState('')
   useEffect(() => {
@@ -44,6 +46,7 @@ export function Desk() {
       if (!response.ok && response.status !== 401) throw Error()
       setUser(undefined)
       setKnowledge(false)
+      setEvaluation(false)
       location.hash = ''
     } catch {
       setError('Could not sign out. Retry before leaving this device.')
@@ -58,9 +61,10 @@ export function Desk() {
     {user ? <>
       <p className="identity">{user.email} · {user.role}</p>
       {user.role === 'admin' && <nav className="identity">
-        <button onClick={() => setKnowledge(!knowledge)}>{knowledge ? 'Back to tickets' : 'Knowledge'}</button>
+        <button onClick={() => {setEvaluation(false);setKnowledge(!knowledge)}}>{knowledge ? 'Back to tickets' : 'Knowledge'}</button>
+        <button onClick={() => {setKnowledge(false);setEvaluation(!evaluation)}}>{evaluation ? 'Back to tickets' : 'Evaluation'}</button>
       </nav>}
-      {knowledge && user.role === 'admin' ? <Knowledge user={user}/> : <Inbox user={user} />}
+      {evaluation && user.role === 'admin' ? <Evaluation/> : knowledge && user.role === 'admin' ? <Knowledge user={user}/> : <Inbox user={user} />}
     </> : <main className="login">
       <section>
         <small>SUPPORT DESK</small>
