@@ -16,6 +16,14 @@ Run setup once. It creates a private .env and refuses to overwrite one. Keep thi
 
 Use `docker compose down` to stop services while retaining the database.
 
+## Review a demo ticket
+
+Sign in as the agent, create a ticket with “My card was charged twice. Both charges are posted.” and claim it. Request a draft, open the source and compare the excerpt with the active revision. Rewrite it for the customer, check the confirmation box and approve locally. ResolveAI stores the decision without sending a message. A manual approval requires a reason.
+
+The extractive workflow uses policy text verbatim. It can include internal guidance, so check suitability before approval. Confidence and trained predictions are unavailable in this release. Administrators can upload, inspect, activate and retire revisions under Knowledge. Use the same title and slug when replacing a policy.
+
+Run `docker compose exec api python -m resolveai.cli smoke --profile demo` to create and resolve one synthetic billing ticket with an audit trail. Browser checks from apps/web are `node browser/session.mjs`, `node browser/ticket.mjs`, `node browser/knowledge.mjs` and `node browser/review.mjs`. They leave synthetic records in the demo database.
+
 ## Development
 
 Sign in with agent@resolveai.test or admin@resolveai.test using the corresponding DEMO_AGENT_PASSWORD or DEMO_ADMIN_PASSWORD from your local .env. Seeding preserves existing passwords. Only use this Compose configuration for local demo data.
