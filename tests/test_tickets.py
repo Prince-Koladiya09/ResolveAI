@@ -99,6 +99,7 @@ def test_lease_recovery(agent):
         )
     new = claim(engine)
     assert new.id == job.id and new.lease_token != job.lease_token
+    assert new.lease_expiries == 1
     assert not heartbeat(engine, job)
     assert not finish(engine, job, lambda conn: pytest.fail("stale write"))
     assert process(engine, new)
