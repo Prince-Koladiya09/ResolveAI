@@ -28,4 +28,7 @@
 .message { padding:14px 0; line-height:1.6 }
 .columns { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:20px; align-items:start }
 .workspace button + button { margin-left:8px }
+.drawer { box-sizing:border-box; margin:0 0 0 auto; padding:36px; border:0; width:min(490px,100%); height:100dvh; max-height:100dvh; color:#182535; line-height:1.65 }
+.drawer::backdrop { background:#0d243c66 }
+.drawer button { margin-top:24px }
 @media (max-width:740px) { .columns { grid-template-columns:1fr; gap:0 } }
