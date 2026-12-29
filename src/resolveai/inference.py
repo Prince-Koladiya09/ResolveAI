@@ -5,6 +5,8 @@ from psycopg.types.json import Jsonb
 from sqlalchemy import text
 
 from .linear import LinearModel
+from .priority import priority
+from .tone import heuristic
 
 
 @lru_cache(maxsize=4)
@@ -41,7 +43,11 @@ def classify(engine, job, settings):
             conn.execute(
                 text("""
             SELECT DISTINCT ON (task) id,task,checksum FROM runs
-            WHERE task IN ('intent','sentiment') AND stage='active' ORDER BY task,created_at DESC
+            WHERE (task IN ('intent','sentiment') AND stage='active')
+               OR (task='priority' AND stage='rules')
+               OR (task='sentiment' AND stage='heuristic')
+               OR (task='intent' AND stage='disabled')
+            ORDER BY task,(stage='active') DESC,created_at DESC
         """)
             )
             .mappings()
@@ -55,8 +61,16 @@ def classify(engine, job, settings):
         ).all()
     outputs = []
     for run in runs:
-        artifact = model(settings.artifact_dir, run.checksum, run.task)
-        label, reasons = route(artifact, " ".join(messages))
+        query = " ".join(messages)
+        if run.task == "priority":
+            label, reasons = priority(query)
+        elif run.task == "sentiment" and not run.checksum:
+            label, reasons = heuristic(query)
+        elif not run.checksum:
+            label, reasons = "unavailable", ["No model configured"]
+        else:
+            artifact = model(settings.artifact_dir, run.checksum, run.task)
+            label, reasons = route(artifact, query)
         outputs.append(
             {"run": run.id, "task": run.task, "label": label, "reasons": Jsonb(reasons)}
         )
