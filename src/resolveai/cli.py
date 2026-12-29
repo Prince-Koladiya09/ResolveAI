@@ -8,6 +8,7 @@ import httpx
 
 from .config import Settings
 from .db import available, connect
+from .seed import seed_users
 
 
 def reachable(url):
@@ -57,7 +58,11 @@ def doctor(settings):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_subparsers(required=True).add_parser("doctor").set_defaults(run=doctor)
+    commands = parser.add_subparsers(required=True)
+    commands.add_parser("doctor").set_defaults(run=doctor)
+    seed = commands.add_parser("seed")
+    seed.add_argument("--profile", choices=["demo"], required=True)
+    seed.set_defaults(run=lambda settings: seed_users(settings, args.profile))
     args = parser.parse_args()
     return args.run(Settings())
 

@@ -5,6 +5,9 @@ from fastapi import FastAPI, Response
 from resolveai.config import Settings
 from resolveai.db import available, connect
 
+from .auth import router
+from .errors import install_errors
+
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings()
@@ -20,6 +23,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="ResolveAI", lifespan=lifespan)
     app.state.engine = engine
     app.state.settings = settings
+    install_errors(app)
+    app.include_router(router)
 
     @app.get("/health/live")
     def live():

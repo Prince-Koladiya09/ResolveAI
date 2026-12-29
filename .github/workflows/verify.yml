@@ -18,19 +18,30 @@ jobs:
           node-version: "22"
       - name: Check Python
         run: |
+          python scripts/setup.py
+          git check-ignore .env
+          docker compose up -d --wait db
           uv sync --locked --python 3.11
           uv run --locked ruff check
+          uv run --locked ruff format --check
           uv run --locked pytest -q
+          uv run --locked python -m scripts.schema
       - name: Check console
         working-directory: apps/web
         run: |
           npm ci
+          npm run generate
+          git diff --exit-code -- ../../openapi.json src/schema.ts
           npm test -- --run
           npm run build
       - name: Verify Docker wiring
         run: |
-          python scripts/setup.py
-          git check-ignore .env
           docker compose up -d --build --wait
+          docker compose exec -T api python -m resolveai.cli seed --profile demo
           curl -fsS --retry 8 --retry-connrefused --retry-delay 2 http://127.0.0.1:5173/health/ready | grep ready
           docker compose exec -T api python -m resolveai.cli doctor
+      - name: Check session lifecycle in Chromium
+        working-directory: apps/web
+        run: |
+          npx playwright install --with-deps chromium --only-shell
+          node browser/session.mjs
