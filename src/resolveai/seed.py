@@ -3,6 +3,7 @@ from sqlalchemy import text
 from sqlalchemy.engine import make_url
 
 from .db import connect
+from .demo_cases import seed_tickets
 from .demo_policies import POLICIES
 from .knowledge import index, publish, stage
 
@@ -54,5 +55,6 @@ def seed_users(settings, profile):
                     )
                     publish(conn, index(conn, obsolete))
                 publish(conn, index(conn, stage(conn, slug, title, body)))
+            seed_tickets(conn)
     finally:
         engine.dispose()

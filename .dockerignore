@@ -3,6 +3,7 @@
 !uv.lock
 !alembic.ini
 !src/
+!data/fixtures/tickets.json
 !apps/
 apps/web/
 **/__pycache__
