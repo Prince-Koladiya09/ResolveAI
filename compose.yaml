@@ -1,0 +1,39 @@
+name: resolveai
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: resolveai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run python scripts/setup.py}
+      POSTGRES_DB: resolveai_demo
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "resolveai", "-d", "resolveai_demo"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build:
+      context: .
+      dockerfile: infra/api.Dockerfile
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://resolveai:${POSTGRES_PASSWORD}@db/resolveai_demo
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["127.0.0.1:8100:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health/ready', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  web:
+    build: apps/web
+    ports: ["127.0.0.1:5173:5173"]
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  pgdata:

@@ -1,0 +1,36 @@
+name: Verify phase
+on:
+  push:
+    branches: ['phase/**', main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.17"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check Python
+        run: |
+          uv sync --locked --python 3.11
+          uv run --locked ruff check
+          uv run --locked pytest -q
+      - name: Check console
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm test -- --run
+          npm run build
+      - name: Verify Docker wiring
+        run: |
+          python scripts/setup.py
+          git check-ignore .env
+          docker compose up -d --build --wait
+          curl -fsS --retry 8 --retry-connrefused --retry-delay 2 http://127.0.0.1:5173/health/ready | grep ready
+          docker compose exec -T api python -m resolveai.cli doctor

@@ -1,0 +1,35 @@
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Response
+
+from resolveai.config import Settings
+from resolveai.db import available, connect
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings or Settings()
+    engine = connect(settings)
+
+    @asynccontextmanager
+    async def lifespan(app):
+        try:
+            yield
+        finally:
+            engine.dispose()
+
+    app = FastAPI(title="ResolveAI", lifespan=lifespan)
+    app.state.engine = engine
+    app.state.settings = settings
+
+    @app.get("/health/live")
+    def live():
+        return {"status": "alive"}
+
+    @app.get("/health/ready")
+    def ready(response: Response):
+        if not available(engine):
+            response.status_code = 503
+            return {"status": "unavailable"}
+        return {"status": "ready"}
+
+    return app

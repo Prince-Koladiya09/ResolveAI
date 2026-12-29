@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "resolveai"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+ "fastapi>=0.120,<1",
+ "uvicorn>=0.37,<1",
+ "sqlalchemy>=2.0,<2.1",
+ "psycopg[binary]>=3.2,<4",
+ "pydantic-settings>=2.10,<3",
+ "httpx>=0.28,<1",
+ "alembic>=1.16,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.14,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/resolveai", "apps/api"]
+
+[tool.hatch.build.targets.wheel.sources]
+"apps/api" = "apps/api"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
