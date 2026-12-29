@@ -57,3 +57,5 @@ uv run python -m resolveai.cli prepare --config configs/data.yaml
 ```
 
 The importer aborts on unexpected checksums or malformed records. Keep data/raw and artifacts local. The demo service and CI require neither a download nor training.
+
+With Compose running, train locally using `uv run --locked --group training python -m resolveai.cli train --task intent --config configs/intent.yaml`. Inspect reports/intent-validation.json and compare against [the baseline](reports/intent.md). The CLI registers a candidate. After review, use `uv run python -m resolveai.cli activate --run RUN_UUID` with the printed identifier. The worker reads checksummed JSON from artifacts/models via a read-only bind mount. Activation requeues open synthetic cases. Keep artifacts with the database across restarts.
