@@ -46,3 +46,14 @@ npm run build
 ```
 
 For host development stop the web and API containers with `docker compose stop web api` from the root. Start `uv run uvicorn apps.api.main:create_app --factory --port 8100` there and run `npm run dev` in apps/web in a second terminal.
+
+## Training data
+
+Read [the corpus audit](reports/bitext.md) and [annotation guide](docs/ANNOTATION.md). From the root after setup, fetch the pinned public dataset explicitly and prepare the local split.
+
+```sh
+uv run python -m scripts.download_data
+uv run python -m resolveai.cli prepare --config configs/data.yaml
+```
+
+The importer aborts on unexpected checksums or malformed records. Keep data/raw and artifacts local. The demo service and CI require neither a download nor training.

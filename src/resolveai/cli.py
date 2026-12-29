@@ -8,6 +8,7 @@ from uuid import UUID
 import httpx
 
 from .config import Settings
+from .dataset import prepare
 from .db import available, connect
 from .knowledge import index
 from .seed import seed_users
@@ -72,6 +73,9 @@ def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(required=True)
     commands.add_parser("doctor").set_defaults(run=doctor)
+    data = commands.add_parser("prepare")
+    data.add_argument("--config", required=True)
+    data.set_defaults(run=lambda settings: prepare(args.config) and 0)
     check = commands.add_parser("smoke")
     check.add_argument("--profile", choices=["demo"], required=True)
     check.set_defaults(run=smoke)

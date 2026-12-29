@@ -4,6 +4,7 @@ WORKDIR /srv
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project
 COPY src src
+COPY data/fixtures/tickets.json data/fixtures/tickets.json
 COPY apps/api apps/api
 COPY apps/worker apps/worker
 COPY alembic.ini .
