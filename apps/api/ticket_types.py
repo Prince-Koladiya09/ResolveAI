@@ -83,6 +83,8 @@ class Job(BaseModel):
 
 
 class Prediction(BaseModel):
+    run_id: UUID
+    corrected_label: str | None
     task: str
     label: str
     confidence: float | None
