@@ -22,10 +22,11 @@ class Settings(BaseSettings):
     @model_validator(mode="after")
     def validate_secrets(self):
         from sqlalchemy.engine import make_url
+        from sqlalchemy.exc import ArgumentError
 
         try:
             url = make_url(self.database_url.get_secret_value())
-        except Exception:
+        except (ArgumentError, ValueError):
             raise ValueError("invalid database URL") from None
         if (
             url.drivername != "postgresql+psycopg"

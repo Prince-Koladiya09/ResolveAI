@@ -1,5 +1,6 @@
-from sqlalchemy import create_engine, text, Engine
+from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
+
 from .config import Settings
 
 
