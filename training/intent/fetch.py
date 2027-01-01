@@ -3,8 +3,6 @@
 import hashlib
 from pathlib import Path
 
-import httpx
-
 REVISION = "12040accade4e8a0f71eabdb258fecc2e7e948be"
 BASE = Path("artifacts/distilbert-base")
 FILES = {
@@ -29,6 +27,8 @@ def verify(path, digest):
 
 
 def fetch():
+    import httpx
+
     BASE.mkdir(exist_ok=True, parents=True)
     for name, digest in FILES.items():
         target = BASE / name
