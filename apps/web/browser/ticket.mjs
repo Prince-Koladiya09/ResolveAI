@@ -24,6 +24,7 @@ try {
   await page.getByText(/^(Analysis · unavailable|Intent · [a-z]+)$/).waitFor()
   await page.getByText('Priority · medium',{exact:true}).waitFor()
   await page.getByText('Escalation likelihood · Unavailable').waitFor()
+  await page.getByText('Priority follows service rules. No calibrated escalation model is active.').waitFor()
   await button('Claim ticket')
   await page.getByText('In review',{exact:true}).waitFor()
   await page.getByLabel('New customer message').fill('The tracking link expired.')
