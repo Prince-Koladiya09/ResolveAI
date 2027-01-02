@@ -68,13 +68,17 @@ def main():
                 raise ValueError("Expected loopback binding")
             env["DEMO_PORT"] = str(int(endpoint.split(":")[-1]))
             env["EXPECT_OUTAGE"] = "false"
-            for flow in ("review", "acceptance"):
+
+            def browser(flow):
                 subprocess.run(
                     ["node", str(root / "apps/web/browser" / (flow + ".mjs"))],
                     cwd=work / "apps/web",
                     env=env,
                     check=True,
                 )
+
+            browser("review")
+            browser("acceptance")
             compose(
                 "exec",
                 "-T",
@@ -86,6 +90,24 @@ def main():
                 "--profile",
                 "demo",
             )
+            # Inject failures only into this exercise's disposable worker.
+            spec["services"]["worker"]["environment"].update(
+                DENSE_ENABLED="true", MODEL_ID="outage-fixture"
+            )
+            spec["services"]["worker"]["command"] = [
+                "python",
+                "-c",
+                (
+                    "from apps.worker import main as worker\n"
+                    "def offline(*args): raise ConnectionError()\n"
+                    "def timeout(*args): raise TimeoutError()\n"
+                    "worker.retrieve=offline\nworker.generate=timeout\nworker.main()"
+                ),
+            ]
+            file.write_text(yaml.safe_dump(spec), encoding="utf8")
+            compose("up", "--no-deps", "-d", "--wait", "worker")
+            env["EXPECT_OUTAGE"] = "true"
+            browser("acceptance")
             compose(
                 "exec",
                 "-T",
