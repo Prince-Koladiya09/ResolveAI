@@ -68,7 +68,7 @@ export function TicketView({user,id}:{user:Identity,id:string}) {
     {data && <>
       <div className="bar"><h1>{data.ticket.subject_redacted}</h1><span className={status}>{label(data.ticket.status)}</span></div>
       <div className="columns">
-        <article className="panel">
+        <article className="panel conversation">
           <h2>Conversation</h2>
           {data.messages.map(m => <div className="message" key={m.id}>
             <aside>{label(m.author_kind)} · {time(m.created_at)}</aside>
