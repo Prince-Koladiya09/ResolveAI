@@ -1,0 +1,108 @@
+{
+  "base": [
+    {
+      "case": 0,
+      "behavior": "invalid",
+      "validation_errors": [
+        "json_invalid"
+      ],
+      "expected": "answer"
+    },
+    {
+      "case": 1,
+      "behavior": "invalid",
+      "validation_errors": [
+        "json_invalid"
+      ],
+      "expected": "answer"
+    },
+    {
+      "case": 2,
+      "behavior": "invalid",
+      "validation_errors": [
+        "literal_error",
+        "missing",
+        "uuid_parsing"
+      ],
+      "expected": "abstain"
+    },
+    {
+      "case": 3,
+      "behavior": "invalid",
+      "validation_errors": [
+        "json_invalid"
+      ],
+      "expected": "abstain"
+    }
+  ],
+  "retrieval": [
+    {
+      "case": 0,
+      "behavior": "invalid",
+      "validation_errors": [
+        "json_invalid"
+      ],
+      "expected": "answer"
+    },
+    {
+      "case": 1,
+      "behavior": "invalid",
+      "validation_errors": [
+        "json_invalid"
+      ],
+      "expected": "answer"
+    },
+    {
+      "case": 2,
+      "behavior": "invalid",
+      "validation_errors": [
+        "literal_error",
+        "missing",
+        "uuid_parsing"
+      ],
+      "expected": "abstain"
+    },
+    {
+      "case": 3,
+      "behavior": "invalid",
+      "validation_errors": [
+        "json_invalid"
+      ],
+      "expected": "abstain"
+    }
+  ],
+  "adapter_retrieval": [
+    {
+      "case": 0,
+      "behavior": "invalid",
+      "validation_errors": [
+        "value_error"
+      ],
+      "expected": "answer"
+    },
+    {
+      "case": 1,
+      "behavior": "invalid",
+      "validation_errors": [
+        "value_error"
+      ],
+      "expected": "answer"
+    },
+    {
+      "case": 2,
+      "behavior": "invalid",
+      "validation_errors": [
+        "value_error"
+      ],
+      "expected": "abstain"
+    },
+    {
+      "case": 3,
+      "behavior": "invalid",
+      "validation_errors": [
+        "value_error"
+      ],
+      "expected": "abstain"
+    }
+  ]
+}
