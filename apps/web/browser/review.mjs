@@ -7,7 +7,7 @@ try {
   const page=await browser.newPage()
   page.setDefaultTimeout(15000)
   const button = name => page.getByRole('button',{name,exact:true})
-  await page.goto('http://127.0.0.1:5173')
+  await page.goto('http://127.0.0.1:'+Number(process.env.DEMO_PORT || 5173))
   await page.getByLabel('Email address').fill('agent@resolveai.test')
   await page.getByLabel('Password').fill(process.env.DEMO_AGENT_PASSWORD)
   await button('Sign in').click()
