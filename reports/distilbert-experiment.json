@@ -1,0 +1,93 @@
+{
+  "n": 4031,
+  "confusion": [
+    [
+      747,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      741,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      742,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1198,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      449,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      149
+    ]
+  ],
+  "recall": {
+    "account": 0.9986631016042781,
+    "billing": 0.9986522911051213,
+    "delivery": 0.9973118279569892,
+    "other": 1.0,
+    "refund": 1.0,
+    "technical": 0.9933333333333333
+  },
+  "macro_f1": 0.9985622700244473,
+  "labels": [
+    "account",
+    "billing",
+    "delivery",
+    "other",
+    "refund",
+    "technical"
+  ],
+  "task": "intent",
+  "dataset_hash": "cd7aed59f370c9434c74016f14166d92041b7b165f729ebbe61f96673b93f429",
+  "seed": 42,
+  "device": "NVIDIA GeForce GTX 1650",
+  "batch_size": 16,
+  "learning_rate": 2e-05,
+  "max_length": 128,
+  "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "framework": "2.8.0+cu126",
+  "epochs": 2,
+  "train_truncation": 0.0,
+  "validation_truncation": 0.0,
+  "seconds": 405.41205180000003,
+  "validation_macro_f1": [
+    0.9977883432629971,
+    0.9985622700244473
+  ],
+  "peak_cuda_bytes": 1287351296,
+  "reload_checks": 100,
+  "p95_ms": 47.8961999999683,
+  "bytes": 268790631,
+  "peak_rss_bytes": 1245540352,
+  "rss_bytes": 624230400
+}
