@@ -1,0 +1,96 @@
+{
+  "training": 8,
+  "held": 4,
+  "origin": "synthetic",
+  "device": "NVIDIA GeForce GTX 1650",
+  "free": 3454795776,
+  "total": 4294639616,
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "quantization": "nf4-double",
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "epochs": 1,
+  "seed": 42,
+  "lr": 0.0002,
+  "tiny_initial": 0.4799822270870209,
+  "tiny_final": 0.056798528879880905,
+  "tiny_reload": 0.056798528879880905,
+  "base": [
+    {
+      "case": 0,
+      "behavior": "invalid",
+      "expected": "answer"
+    },
+    {
+      "case": 1,
+      "behavior": "invalid",
+      "expected": "answer"
+    },
+    {
+      "case": 2,
+      "behavior": "invalid",
+      "expected": "abstain"
+    },
+    {
+      "case": 3,
+      "behavior": "invalid",
+      "expected": "abstain"
+    }
+  ],
+  "retrieval": [
+    {
+      "case": 0,
+      "behavior": "invalid",
+      "expected": "answer"
+    },
+    {
+      "case": 1,
+      "behavior": "invalid",
+      "expected": "answer"
+    },
+    {
+      "case": 2,
+      "behavior": "invalid",
+      "expected": "abstain"
+    },
+    {
+      "case": 3,
+      "behavior": "invalid",
+      "expected": "abstain"
+    }
+  ],
+  "losses": [
+    0.4799822270870209,
+    0.417248010635376,
+    0.5435225367546082,
+    0.7640547156333923,
+    0.23502199351787567,
+    0.17748232185840607,
+    0.11484687775373459,
+    0.07455851137638092
+  ],
+  "adapter_retrieval": [
+    {
+      "case": 0,
+      "behavior": "invalid",
+      "expected": "answer"
+    },
+    {
+      "case": 1,
+      "behavior": "invalid",
+      "expected": "answer"
+    },
+    {
+      "case": 2,
+      "behavior": "invalid",
+      "expected": "abstain"
+    },
+    {
+      "case": 3,
+      "behavior": "invalid",
+      "expected": "abstain"
+    }
+  ],
+  "peak_bytes": 1550422016
+}
