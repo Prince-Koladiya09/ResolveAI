@@ -1,6 +1,7 @@
 from uuid import UUID
 
 import torch
+from pydantic import ValidationError
 
 from resolveai.output import validate
 from training.adapter.examples import HELD, example
@@ -29,15 +30,21 @@ def evaluate(model, tokenizer, grounded):
             pad_token_id=tokenizer.eos_token_id,
         )
         raw = tokenizer.decode(output[0, len(ids) :], skip_special_tokens=True)
+        reason = None
         try:
             reply, _ = validate(raw, sources)
             behavior = "answer" if reply.answer else "abstain"
-        except ValueError:
+        except ValidationError as exc:
             behavior = "invalid"
+            reason = sorted({item["type"] for item in exc.errors(include_input=False)})
+        except ValueError as exc:
+            behavior = "invalid"
+            reason = ["citation" if str(exc) == "Unrecognized citation" else "safety"]
         results.append(
             {
                 "case": index,
                 "behavior": behavior,
+                "validation_errors": reason,
                 "expected": "answer" if row[1] else "abstain",
             }
         )
