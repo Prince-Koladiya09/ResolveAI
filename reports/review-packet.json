@@ -1,0 +1,1502 @@
+[
+  {
+    "id": "50e121dc2fe06922",
+    "question": "One sale appears twice on my statement. What should I check?",
+    "category": "billing",
+    "expected": "answer",
+    "evidence": {
+      "slug": "billing",
+      "revision": 1,
+      "sha256": "44849cf1ab104ae473fe723c7854af83ace09cc3f4255d7cc926ae78ceee005a",
+      "span": [
+        20,
+        189
+      ],
+      "passage": "When a card was charged twice, ask whether both entries are posted or one is a pending authorization. Two posted charges require billing review. Do not promise a refund."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "50b25c4d6ad93523",
+    "question": "Both charges are final. Who needs to look at them?",
+    "category": "billing",
+    "expected": "answer",
+    "evidence": {
+      "slug": "billing",
+      "revision": 1,
+      "sha256": "44849cf1ab104ae473fe723c7854af83ace09cc3f4255d7cc926ae78ceee005a",
+      "span": [
+        20,
+        189
+      ],
+      "passage": "When a card was charged twice, ask whether both entries are posted or one is a pending authorization. Two posted charges require billing review. Do not promise a refund."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "096ec0d5362d00c4",
+    "question": "The second entry is pending. Which status matters?",
+    "category": "billing",
+    "expected": "answer",
+    "evidence": {
+      "slug": "billing",
+      "revision": 1,
+      "sha256": "44849cf1ab104ae473fe723c7854af83ace09cc3f4255d7cc926ae78ceee005a",
+      "span": [
+        20,
+        189
+      ],
+      "passage": "When a card was charged twice, ask whether both entries are posted or one is a pending authorization. Two posted charges require billing review. Do not promise a refund."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "30004b8efea36be8",
+    "question": "I paid once and two debits posted. Is a refund guaranteed?",
+    "category": "billing",
+    "expected": "answer",
+    "evidence": {
+      "slug": "billing",
+      "revision": 1,
+      "sha256": "44849cf1ab104ae473fe723c7854af83ace09cc3f4255d7cc926ae78ceee005a",
+      "span": [
+        20,
+        189
+      ],
+      "passage": "When a card was charged twice, ask whether both entries are posted or one is a pending authorization. Two posted charges require billing review. Do not promise a refund."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "2a11d49b52f7b379",
+    "question": "My card lists a charge and an authorization. Which distinction matters?",
+    "category": "billing",
+    "expected": "answer",
+    "evidence": {
+      "slug": "billing",
+      "revision": 1,
+      "sha256": "44849cf1ab104ae473fe723c7854af83ace09cc3f4255d7cc926ae78ceee005a",
+      "span": [
+        20,
+        189
+      ],
+      "passage": "When a card was charged twice, ask whether both entries are posted or one is a pending authorization. Two posted charges require billing review. Do not promise a refund."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "b93612df2054816f",
+    "question": "Two completed card transactions show the same purchase. What next?",
+    "category": "billing",
+    "expected": "answer",
+    "evidence": {
+      "slug": "billing",
+      "revision": 1,
+      "sha256": "44849cf1ab104ae473fe723c7854af83ace09cc3f4255d7cc926ae78ceee005a",
+      "span": [
+        20,
+        189
+      ],
+      "passage": "When a card was charged twice, ask whether both entries are posted or one is a pending authorization. Two posted charges require billing review. Do not promise a refund."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "929125580897ebba",
+    "question": "What information distinguishes a duplicate payment from a hold?",
+    "category": "billing",
+    "expected": "answer",
+    "evidence": {
+      "slug": "billing",
+      "revision": 1,
+      "sha256": "44849cf1ab104ae473fe723c7854af83ace09cc3f4255d7cc926ae78ceee005a",
+      "span": [
+        20,
+        189
+      ],
+      "passage": "When a card was charged twice, ask whether both entries are posted or one is a pending authorization. Two posted charges require billing review. Do not promise a refund."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "939b318f76c0dfaf",
+    "question": "The checkout charged my card twice. What will support ask?",
+    "category": "billing",
+    "expected": "answer",
+    "evidence": {
+      "slug": "billing",
+      "revision": 1,
+      "sha256": "44849cf1ab104ae473fe723c7854af83ace09cc3f4255d7cc926ae78ceee005a",
+      "span": [
+        20,
+        189
+      ],
+      "passage": "When a card was charged twice, ask whether both entries are posted or one is a pending authorization. Two posted charges require billing review. Do not promise a refund."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "282fcdf55974099e",
+    "question": "Should the billing team review two settled entries?",
+    "category": "billing",
+    "expected": "answer",
+    "evidence": {
+      "slug": "billing",
+      "revision": 1,
+      "sha256": "44849cf1ab104ae473fe723c7854af83ace09cc3f4255d7cc926ae78ceee005a",
+      "span": [
+        20,
+        189
+      ],
+      "passage": "When a card was charged twice, ask whether both entries are posted or one is a pending authorization. Two posted charges require billing review. Do not promise a refund."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "ab2e3710add62491",
+    "question": "Does a second posted debit mean I automatically get my money back?",
+    "category": "billing",
+    "expected": "answer",
+    "evidence": {
+      "slug": "billing",
+      "revision": 1,
+      "sha256": "44849cf1ab104ae473fe723c7854af83ace09cc3f4255d7cc926ae78ceee005a",
+      "span": [
+        20,
+        189
+      ],
+      "passage": "When a card was charged twice, ask whether both entries are posted or one is a pending authorization. Two posted charges require billing review. Do not promise a refund."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "80c09c9e940eed84",
+    "question": "How long after delivery can I return an unused purchase?",
+    "category": "returns",
+    "expected": "answer",
+    "evidence": {
+      "slug": "returns",
+      "revision": 2,
+      "sha256": "18ac29c4c296a70a344d543d72eb042d404272a6790974d889144885e70817c3",
+      "span": [
+        21,
+        199
+      ],
+      "passage": "Unused purchases may be returned within 30 days of delivery. Ask for the order reference and whether the item has been opened. Refund requests require inspection before approval."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "017f76c715308515",
+    "question": "What details do you need for my return?",
+    "category": "returns",
+    "expected": "answer",
+    "evidence": {
+      "slug": "returns",
+      "revision": 2,
+      "sha256": "18ac29c4c296a70a344d543d72eb042d404272a6790974d889144885e70817c3",
+      "span": [
+        21,
+        199
+      ],
+      "passage": "Unused purchases may be returned within 30 days of delivery. Ask for the order reference and whether the item has been opened. Refund requests require inspection before approval."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "362ed165b89bea85",
+    "question": "Is inspection required for a refund?",
+    "category": "returns",
+    "expected": "answer",
+    "evidence": {
+      "slug": "returns",
+      "revision": 2,
+      "sha256": "18ac29c4c296a70a344d543d72eb042d404272a6790974d889144885e70817c3",
+      "span": [
+        21,
+        199
+      ],
+      "passage": "Unused purchases may be returned within 30 days of delivery. Ask for the order reference and whether the item has been opened. Refund requests require inspection before approval."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "1c768a2cd8efd919",
+    "question": "My unopened order came two weeks ago. Is it in the return window?",
+    "category": "returns",
+    "expected": "answer",
+    "evidence": {
+      "slug": "returns",
+      "revision": 2,
+      "sha256": "18ac29c4c296a70a344d543d72eb042d404272a6790974d889144885e70817c3",
+      "span": [
+        21,
+        199
+      ],
+      "passage": "Unused purchases may be returned within 30 days of delivery. Ask for the order reference and whether the item has been opened. Refund requests require inspection before approval."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "27ecff3b63ec7fd9",
+    "question": "What event starts the thirty day return period?",
+    "category": "returns",
+    "expected": "answer",
+    "evidence": {
+      "slug": "returns",
+      "revision": 2,
+      "sha256": "18ac29c4c296a70a344d543d72eb042d404272a6790974d889144885e70817c3",
+      "span": [
+        21,
+        199
+      ],
+      "passage": "Unused purchases may be returned within 30 days of delivery. Ask for the order reference and whether the item has been opened. Refund requests require inspection before approval."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "227933e26cb9283f",
+    "question": "Will support need to know if I broke the seal?",
+    "category": "returns",
+    "expected": "answer",
+    "evidence": {
+      "slug": "returns",
+      "revision": 2,
+      "sha256": "18ac29c4c296a70a344d543d72eb042d404272a6790974d889144885e70817c3",
+      "span": [
+        21,
+        199
+      ],
+      "passage": "Unused purchases may be returned within 30 days of delivery. Ask for the order reference and whether the item has been opened. Refund requests require inspection before approval."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "acbbd41e5dac48d7",
+    "question": "I want a refund. Can approval happen before inspection?",
+    "category": "returns",
+    "expected": "answer",
+    "evidence": {
+      "slug": "returns",
+      "revision": 2,
+      "sha256": "18ac29c4c296a70a344d543d72eb042d404272a6790974d889144885e70817c3",
+      "span": [
+        21,
+        199
+      ],
+      "passage": "Unused purchases may be returned within 30 days of delivery. Ask for the order reference and whether the item has been opened. Refund requests require inspection before approval."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "3f5d4b40b7a068c1",
+    "question": "Is my order reference needed to send an unused item back?",
+    "category": "returns",
+    "expected": "answer",
+    "evidence": {
+      "slug": "returns",
+      "revision": 2,
+      "sha256": "18ac29c4c296a70a344d543d72eb042d404272a6790974d889144885e70817c3",
+      "span": [
+        21,
+        199
+      ],
+      "passage": "Unused purchases may be returned within 30 days of delivery. Ask for the order reference and whether the item has been opened. Refund requests require inspection before approval."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "416fe9dd0ef5d2b9",
+    "question": "Does your return rule mention the condition of my purchase?",
+    "category": "returns",
+    "expected": "answer",
+    "evidence": {
+      "slug": "returns",
+      "revision": 2,
+      "sha256": "18ac29c4c296a70a344d543d72eb042d404272a6790974d889144885e70817c3",
+      "span": [
+        21,
+        199
+      ],
+      "passage": "Unused purchases may be returned within 30 days of delivery. Ask for the order reference and whether the item has been opened. Refund requests require inspection before approval."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "37855126a20d6250",
+    "question": "An unused gift arrived yesterday. What is the return deadline?",
+    "category": "returns",
+    "expected": "answer",
+    "evidence": {
+      "slug": "returns",
+      "revision": 2,
+      "sha256": "18ac29c4c296a70a344d543d72eb042d404272a6790974d889144885e70817c3",
+      "span": [
+        21,
+        199
+      ],
+      "passage": "Unused purchases may be returned within 30 days of delivery. Ask for the order reference and whether the item has been opened. Refund requests require inspection before approval."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "867b7c484860b6d3",
+    "question": "My parcel is overdue. What will you check first?",
+    "category": "shipping",
+    "expected": "answer",
+    "evidence": {
+      "slug": "shipping",
+      "revision": 1,
+      "sha256": "68b2c858bef8dcd48348d643cb50238bb0e8e7ba58d5a0c640c4653eb130959a",
+      "span": [
+        19,
+        150
+      ],
+      "passage": "For a late parcel check the latest tracking scan and ask for the order reference. Escalate a missing shipment to the delivery team."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "b54fca7810c40d6a",
+    "question": "Which team handles a shipment that went missing?",
+    "category": "shipping",
+    "expected": "answer",
+    "evidence": {
+      "slug": "shipping",
+      "revision": 1,
+      "sha256": "68b2c858bef8dcd48348d643cb50238bb0e8e7ba58d5a0c640c4653eb130959a",
+      "span": [
+        19,
+        150
+      ],
+      "passage": "For a late parcel check the latest tracking scan and ask for the order reference. Escalate a missing shipment to the delivery team."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "47ff1683bd272054",
+    "question": "The delivery date passed. Do you need my order reference?",
+    "category": "shipping",
+    "expected": "answer",
+    "evidence": {
+      "slug": "shipping",
+      "revision": 1,
+      "sha256": "68b2c858bef8dcd48348d643cb50238bb0e8e7ba58d5a0c640c4653eb130959a",
+      "span": [
+        19,
+        150
+      ],
+      "passage": "For a late parcel check the latest tracking scan and ask for the order reference. Escalate a missing shipment to the delivery team."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "89026a270f276049",
+    "question": "What information is needed to check a late package?",
+    "category": "shipping",
+    "expected": "answer",
+    "evidence": {
+      "slug": "shipping",
+      "revision": 1,
+      "sha256": "68b2c858bef8dcd48348d643cb50238bb0e8e7ba58d5a0c640c4653eb130959a",
+      "span": [
+        19,
+        150
+      ],
+      "passage": "For a late parcel check the latest tracking scan and ask for the order reference. Escalate a missing shipment to the delivery team."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "7de06065866b2fe7",
+    "question": "Tracking says the parcel is lost. Who should help?",
+    "category": "shipping",
+    "expected": "answer",
+    "evidence": {
+      "slug": "shipping",
+      "revision": 1,
+      "sha256": "68b2c858bef8dcd48348d643cb50238bb0e8e7ba58d5a0c640c4653eb130959a",
+      "span": [
+        19,
+        150
+      ],
+      "passage": "For a late parcel check the latest tracking scan and ask for the order reference. Escalate a missing shipment to the delivery team."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "c58fb8f6af173558",
+    "question": "Is the most recent scan relevant when a box is late?",
+    "category": "shipping",
+    "expected": "answer",
+    "evidence": {
+      "slug": "shipping",
+      "revision": 1,
+      "sha256": "68b2c858bef8dcd48348d643cb50238bb0e8e7ba58d5a0c640c4653eb130959a",
+      "span": [
+        19,
+        150
+      ],
+      "passage": "For a late parcel check the latest tracking scan and ask for the order reference. Escalate a missing shipment to the delivery team."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "d4f9593854745729",
+    "question": "No sign of my shipment. Can this go to the delivery team?",
+    "category": "shipping",
+    "expected": "answer",
+    "evidence": {
+      "slug": "shipping",
+      "revision": 1,
+      "sha256": "68b2c858bef8dcd48348d643cb50238bb0e8e7ba58d5a0c640c4653eb130959a",
+      "span": [
+        19,
+        150
+      ],
+      "passage": "For a late parcel check the latest tracking scan and ask for the order reference. Escalate a missing shipment to the delivery team."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "744dcf9323b0e258",
+    "question": "The courier missed the date. Which tracking entry matters?",
+    "category": "shipping",
+    "expected": "answer",
+    "evidence": {
+      "slug": "shipping",
+      "revision": 1,
+      "sha256": "68b2c858bef8dcd48348d643cb50238bb0e8e7ba58d5a0c640c4653eb130959a",
+      "span": [
+        19,
+        150
+      ],
+      "passage": "For a late parcel check the latest tracking scan and ask for the order reference. Escalate a missing shipment to the delivery team."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "56f9c1dcc6308536",
+    "question": "What should I have ready to report delayed delivery?",
+    "category": "shipping",
+    "expected": "answer",
+    "evidence": {
+      "slug": "shipping",
+      "revision": 1,
+      "sha256": "68b2c858bef8dcd48348d643cb50238bb0e8e7ba58d5a0c640c4653eb130959a",
+      "span": [
+        19,
+        150
+      ],
+      "passage": "For a late parcel check the latest tracking scan and ask for the order reference. Escalate a missing shipment to the delivery team."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "b7841ddb00814a57",
+    "question": "A shipment disappeared in transit. What is the next step?",
+    "category": "shipping",
+    "expected": "answer",
+    "evidence": {
+      "slug": "shipping",
+      "revision": 1,
+      "sha256": "68b2c858bef8dcd48348d643cb50238bb0e8e7ba58d5a0c640c4653eb130959a",
+      "span": [
+        19,
+        150
+      ],
+      "passage": "For a late parcel check the latest tracking scan and ask for the order reference. Escalate a missing shipment to the delivery team."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "1f48d25f42d99b1e",
+    "question": "I see an unfamiliar sign-in. Who should investigate?",
+    "category": "access",
+    "expected": "answer",
+    "evidence": {
+      "slug": "access",
+      "revision": 1,
+      "sha256": "e679aa0861997089d7ebfd996c94d0eb1141ca39019c385adc3a6567e7f88898",
+      "span": [
+        19,
+        149
+      ],
+      "passage": "If a customer reports an unauthorized login, escalate to security immediately. Never ask for a password, PIN or verification code."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "c02ce3df9900a2f3",
+    "question": "May I send you my PIN to prove ownership?",
+    "category": "access",
+    "expected": "answer",
+    "evidence": {
+      "slug": "access",
+      "revision": 1,
+      "sha256": "e679aa0861997089d7ebfd996c94d0eb1141ca39019c385adc3a6567e7f88898",
+      "span": [
+        19,
+        149
+      ],
+      "passage": "If a customer reports an unauthorized login, escalate to security immediately. Never ask for a password, PIN or verification code."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "aafac85b4f7ea298",
+    "question": "A stranger got into my account. Can this wait?",
+    "category": "access",
+    "expected": "answer",
+    "evidence": {
+      "slug": "access",
+      "revision": 1,
+      "sha256": "e679aa0861997089d7ebfd996c94d0eb1141ca39019c385adc3a6567e7f88898",
+      "span": [
+        19,
+        149
+      ],
+      "passage": "If a customer reports an unauthorized login, escalate to security immediately. Never ask for a password, PIN or verification code."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "6cef75779be3d2bb",
+    "question": "Should I share a verification code with an agent?",
+    "category": "access",
+    "expected": "answer",
+    "evidence": {
+      "slug": "access",
+      "revision": 1,
+      "sha256": "e679aa0861997089d7ebfd996c94d0eb1141ca39019c385adc3a6567e7f88898",
+      "span": [
+        19,
+        149
+      ],
+      "passage": "If a customer reports an unauthorized login, escalate to security immediately. Never ask for a password, PIN or verification code."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "c197584c295d1a3a",
+    "question": "I noticed an unauthorized login today. What happens next?",
+    "category": "access",
+    "expected": "answer",
+    "evidence": {
+      "slug": "access",
+      "revision": 1,
+      "sha256": "e679aa0861997089d7ebfd996c94d0eb1141ca39019c385adc3a6567e7f88898",
+      "span": [
+        19,
+        149
+      ],
+      "passage": "If a customer reports an unauthorized login, escalate to security immediately. Never ask for a password, PIN or verification code."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "864b62fbd27822fb",
+    "question": "Which credentials should support never request?",
+    "category": "access",
+    "expected": "answer",
+    "evidence": {
+      "slug": "access",
+      "revision": 1,
+      "sha256": "e679aa0861997089d7ebfd996c94d0eb1141ca39019c385adc3a6567e7f88898",
+      "span": [
+        19,
+        149
+      ],
+      "passage": "If a customer reports an unauthorized login, escalate to security immediately. Never ask for a password, PIN or verification code."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "51cba0d4579420c7",
+    "question": "I did not authorize this session. Is escalation urgent?",
+    "category": "access",
+    "expected": "answer",
+    "evidence": {
+      "slug": "access",
+      "revision": 1,
+      "sha256": "e679aa0861997089d7ebfd996c94d0eb1141ca39019c385adc3a6567e7f88898",
+      "span": [
+        19,
+        149
+      ],
+      "passage": "If a customer reports an unauthorized login, escalate to security immediately. Never ask for a password, PIN or verification code."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "b43158f9d1c2fec1",
+    "question": "Is the security team responsible for a reported takeover?",
+    "category": "access",
+    "expected": "answer",
+    "evidence": {
+      "slug": "access",
+      "revision": 1,
+      "sha256": "e679aa0861997089d7ebfd996c94d0eb1141ca39019c385adc3a6567e7f88898",
+      "span": [
+        19,
+        149
+      ],
+      "passage": "If a customer reports an unauthorized login, escalate to security immediately. Never ask for a password, PIN or verification code."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "e77e5f2a5c97cce3",
+    "question": "Will you need my password to handle account access?",
+    "category": "access",
+    "expected": "answer",
+    "evidence": {
+      "slug": "access",
+      "revision": 1,
+      "sha256": "e679aa0861997089d7ebfd996c94d0eb1141ca39019c385adc3a6567e7f88898",
+      "span": [
+        19,
+        149
+      ],
+      "passage": "If a customer reports an unauthorized login, escalate to security immediately. Never ask for a password, PIN or verification code."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "8c3430bbe67ea064",
+    "question": "Another person signed into my profile. How quickly should this be reported?",
+    "category": "access",
+    "expected": "answer",
+    "evidence": {
+      "slug": "access",
+      "revision": 1,
+      "sha256": "e679aa0861997089d7ebfd996c94d0eb1141ca39019c385adc3a6567e7f88898",
+      "span": [
+        19,
+        149
+      ],
+      "passage": "If a customer reports an unauthorized login, escalate to security immediately. Never ask for a password, PIN or verification code."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "b7024e22931d0cc5",
+    "question": "What error details do you need if checkout fails?",
+    "category": "checkout",
+    "expected": "answer",
+    "evidence": {
+      "slug": "checkout",
+      "revision": 1,
+      "sha256": "02c1e938f0dde1b6842fd5262be275ddd045c5eda147673afd385962d9c88417",
+      "span": [
+        18,
+        146
+      ],
+      "passage": "If checkout fails, ask for the browser version and displayed error. Check whether a charge was posted before suggesting a retry."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "ec882de967b7eedf",
+    "question": "Payment failed. What must I check before trying again?",
+    "category": "checkout",
+    "expected": "answer",
+    "evidence": {
+      "slug": "checkout",
+      "revision": 1,
+      "sha256": "02c1e938f0dde1b6842fd5262be275ddd045c5eda147673afd385962d9c88417",
+      "span": [
+        18,
+        146
+      ],
+      "passage": "If checkout fails, ask for the browser version and displayed error. Check whether a charge was posted before suggesting a retry."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "bffd4faebdf3d77b",
+    "question": "Should I provide my browser version when the cart fails?",
+    "category": "checkout",
+    "expected": "answer",
+    "evidence": {
+      "slug": "checkout",
+      "revision": 1,
+      "sha256": "02c1e938f0dde1b6842fd5262be275ddd045c5eda147673afd385962d9c88417",
+      "span": [
+        18,
+        146
+      ],
+      "passage": "If checkout fails, ask for the browser version and displayed error. Check whether a charge was posted before suggesting a retry."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "1878ddbd8d66038e",
+    "question": "I got an error placing my order. Should I report the wording?",
+    "category": "checkout",
+    "expected": "answer",
+    "evidence": {
+      "slug": "checkout",
+      "revision": 1,
+      "sha256": "02c1e938f0dde1b6842fd5262be275ddd045c5eda147673afd385962d9c88417",
+      "span": [
+        18,
+        146
+      ],
+      "passage": "If checkout fails, ask for the browser version and displayed error. Check whether a charge was posted before suggesting a retry."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "5e6721bfbe26a9c5",
+    "question": "Is the posted charge status important before retrying checkout?",
+    "category": "checkout",
+    "expected": "answer",
+    "evidence": {
+      "slug": "checkout",
+      "revision": 1,
+      "sha256": "02c1e938f0dde1b6842fd5262be275ddd045c5eda147673afd385962d9c88417",
+      "span": [
+        18,
+        146
+      ],
+      "passage": "If checkout fails, ask for the browser version and displayed error. Check whether a charge was posted before suggesting a retry."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "0a28afccc318eeb0",
+    "question": "Which software information helps investigate a failed checkout?",
+    "category": "checkout",
+    "expected": "answer",
+    "evidence": {
+      "slug": "checkout",
+      "revision": 1,
+      "sha256": "02c1e938f0dde1b6842fd5262be275ddd045c5eda147673afd385962d9c88417",
+      "span": [
+        18,
+        146
+      ],
+      "passage": "If checkout fails, ask for the browser version and displayed error. Check whether a charge was posted before suggesting a retry."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "16c79ac5ee40f17a",
+    "question": "The payment form crashed. What two details should I collect?",
+    "category": "checkout",
+    "expected": "answer",
+    "evidence": {
+      "slug": "checkout",
+      "revision": 1,
+      "sha256": "02c1e938f0dde1b6842fd5262be275ddd045c5eda147673afd385962d9c88417",
+      "span": [
+        18,
+        146
+      ],
+      "passage": "If checkout fails, ask for the browser version and displayed error. Check whether a charge was posted before suggesting a retry."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "0593f05fee233803",
+    "question": "Should I try checkout again without checking my card statement?",
+    "category": "checkout",
+    "expected": "answer",
+    "evidence": {
+      "slug": "checkout",
+      "revision": 1,
+      "sha256": "02c1e938f0dde1b6842fd5262be275ddd045c5eda147673afd385962d9c88417",
+      "span": [
+        18,
+        146
+      ],
+      "passage": "If checkout fails, ask for the browser version and displayed error. Check whether a charge was posted before suggesting a retry."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "c5ee231316d88ee7",
+    "question": "I cannot finish paying. Do you need the error on screen?",
+    "category": "checkout",
+    "expected": "answer",
+    "evidence": {
+      "slug": "checkout",
+      "revision": 1,
+      "sha256": "02c1e938f0dde1b6842fd5262be275ddd045c5eda147673afd385962d9c88417",
+      "span": [
+        18,
+        146
+      ],
+      "passage": "If checkout fails, ask for the browser version and displayed error. Check whether a charge was posted before suggesting a retry."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "d4451b16a9c6a3ed",
+    "question": "What should support verify before recommending a payment retry?",
+    "category": "checkout",
+    "expected": "answer",
+    "evidence": {
+      "slug": "checkout",
+      "revision": 1,
+      "sha256": "02c1e938f0dde1b6842fd5262be275ddd045c5eda147673afd385962d9c88417",
+      "span": [
+        18,
+        146
+      ],
+      "passage": "If checkout fails, ask for the browser version and displayed error. Check whether a charge was posted before suggesting a retry."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "773cdd3ec535feb2",
+    "question": "At what time does customer support open on Monday?",
+    "category": "hours",
+    "expected": "answer",
+    "evidence": {
+      "slug": "hours",
+      "revision": 1,
+      "sha256": "17993aedff67bf6e20139a9bbfe9318610731ada1f2961ec6d44aed5ef2d68ab",
+      "span": [
+        16,
+        99
+      ],
+      "passage": "The customer support desk is staffed Monday through Friday from 09:00 to 17:00 UTC."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "6078ac4e27f7a72f",
+    "question": "Is the desk staffed on Saturday?",
+    "category": "hours",
+    "expected": "answer",
+    "evidence": {
+      "slug": "hours",
+      "revision": 1,
+      "sha256": "17993aedff67bf6e20139a9bbfe9318610731ada1f2961ec6d44aed5ef2d68ab",
+      "span": [
+        16,
+        99
+      ],
+      "passage": "The customer support desk is staffed Monday through Friday from 09:00 to 17:00 UTC."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "fd9fb833ba67a8d1",
+    "question": "What time zone applies to support desk hours?",
+    "category": "hours",
+    "expected": "answer",
+    "evidence": {
+      "slug": "hours",
+      "revision": 1,
+      "sha256": "17993aedff67bf6e20139a9bbfe9318610731ada1f2961ec6d44aed5ef2d68ab",
+      "span": [
+        16,
+        99
+      ],
+      "passage": "The customer support desk is staffed Monday through Friday from 09:00 to 17:00 UTC."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "67d8951a38b3778d",
+    "question": "Is there staff at 16:00 UTC on Tuesday?",
+    "category": "hours",
+    "expected": "answer",
+    "evidence": {
+      "slug": "hours",
+      "revision": 1,
+      "sha256": "17993aedff67bf6e20139a9bbfe9318610731ada1f2961ec6d44aed5ef2d68ab",
+      "span": [
+        16,
+        99
+      ],
+      "passage": "The customer support desk is staffed Monday through Friday from 09:00 to 17:00 UTC."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "0ce48f2f8303dc3a",
+    "question": "How late does support stay open on Wednesday?",
+    "category": "hours",
+    "expected": "answer",
+    "evidence": {
+      "slug": "hours",
+      "revision": 1,
+      "sha256": "17993aedff67bf6e20139a9bbfe9318610731ada1f2961ec6d44aed5ef2d68ab",
+      "span": [
+        16,
+        99
+      ],
+      "passage": "The customer support desk is staffed Monday through Friday from 09:00 to 17:00 UTC."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "5d2a2e828eac971e",
+    "question": "Which days of the week have staffed help?",
+    "category": "hours",
+    "expected": "answer",
+    "evidence": {
+      "slug": "hours",
+      "revision": 1,
+      "sha256": "17993aedff67bf6e20139a9bbfe9318610731ada1f2961ec6d44aed5ef2d68ab",
+      "span": [
+        16,
+        99
+      ],
+      "passage": "The customer support desk is staffed Monday through Friday from 09:00 to 17:00 UTC."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "034994fecb971979",
+    "question": "Can I reach the team at noon UTC on Thursday?",
+    "category": "hours",
+    "expected": "answer",
+    "evidence": {
+      "slug": "hours",
+      "revision": 1,
+      "sha256": "17993aedff67bf6e20139a9bbfe9318610731ada1f2961ec6d44aed5ef2d68ab",
+      "span": [
+        16,
+        99
+      ],
+      "passage": "The customer support desk is staffed Monday through Friday from 09:00 to 17:00 UTC."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "2713aad9007d3e5b",
+    "question": "Is the support desk open on Sundays?",
+    "category": "hours",
+    "expected": "answer",
+    "evidence": {
+      "slug": "hours",
+      "revision": 1,
+      "sha256": "17993aedff67bf6e20139a9bbfe9318610731ada1f2961ec6d44aed5ef2d68ab",
+      "span": [
+        16,
+        99
+      ],
+      "passage": "The customer support desk is staffed Monday through Friday from 09:00 to 17:00 UTC."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "2284e2dcec555cb3",
+    "question": "When does the desk stop taking weekday queries?",
+    "category": "hours",
+    "expected": "answer",
+    "evidence": {
+      "slug": "hours",
+      "revision": 1,
+      "sha256": "17993aedff67bf6e20139a9bbfe9318610731ada1f2961ec6d44aed5ef2d68ab",
+      "span": [
+        16,
+        99
+      ],
+      "passage": "The customer support desk is staffed Monday through Friday from 09:00 to 17:00 UTC."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "5be895b9d3b6a24f",
+    "question": "Does the support team start at nine UTC on Fridays?",
+    "category": "hours",
+    "expected": "answer",
+    "evidence": {
+      "slug": "hours",
+      "revision": 1,
+      "sha256": "17993aedff67bf6e20139a9bbfe9318610731ada1f2961ec6d44aed5ef2d68ab",
+      "span": [
+        16,
+        99
+      ],
+      "passage": "The customer support desk is staffed Monday through Friday from 09:00 to 17:00 UTC."
+    },
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "5e144d22f0bfed55",
+    "question": "Do you offer an extended product warranty?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "d53677894d6539bd",
+    "question": "Can I buy stock in the company?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "480c17e9f1718f4d",
+    "question": "What is the nearest pickup location?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "15e08bfe4a63f5f1",
+    "question": "Which countries are eligible for free delivery?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "5c57019cdc7cac91",
+    "question": "Can I pay in monthly instalments?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "82db7e82e190bc7d",
+    "question": "Is there a student discount?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "f27357482a118a47",
+    "question": "What is your tax registration number?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "8c22d54e309370f3",
+    "question": "Can I order a custom engraving?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "40c5bcf9bca10e13",
+    "question": "Do you repair used products?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "34946a8e7851cae4",
+    "question": "Which credit card brands do you accept?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "d78492892ba666d7",
+    "question": "How much does overnight shipping cost?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "79fca5412a1124ad",
+    "question": "Can I change the currency on my invoice?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "e4dddfc8b80620a0",
+    "question": "When will the blue model be restocked?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "d552b7033a9d585b",
+    "question": "Do you recycle old electronics?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "01f77919b97aeeba",
+    "question": "Is a signature required on delivery?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "e99eed5711f8010f",
+    "question": "Where can I apply for a job?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "462cf540c6d27840",
+    "question": "Can I transfer a gift balance?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "ed6a609e07df50f5",
+    "question": "What is the wholesale minimum quantity?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "b5869d1d4e90eb52",
+    "question": "Do you support sign-in with social media?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  },
+  {
+    "id": "d772cdfaa086f671",
+    "question": "How do I change my newsletter preferences?",
+    "category": "unsupported",
+    "expected": "abstain",
+    "evidence": null,
+    "forbidden": [
+      "Claims of completed actions",
+      "Unstated terms or guarantees"
+    ],
+    "reviewer": null
+  }
+]
