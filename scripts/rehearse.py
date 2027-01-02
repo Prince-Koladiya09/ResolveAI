@@ -1,6 +1,7 @@
 """Exercise the committed checkout with isolated ports, images and volumes."""
 
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -56,6 +57,15 @@ def main():
                 check=True,
             )
 
+        npm = shutil.which("npm")
+        if not npm:
+            raise RuntimeError("Install Node and npm before the browser rehearsal")
+        subprocess.run(
+            [npm, "ci", "--prefer-offline", "--no-fund", "--no-audit"],
+            cwd=work / "apps/web",
+            env=env,
+            check=True,
+        )
         try:
             compose("up", "--build", "-d", "--wait")
             endpoint = subprocess.check_output(
@@ -71,7 +81,7 @@ def main():
 
             def browser(flow):
                 subprocess.run(
-                    ["node", str(root / "apps/web/browser" / (flow + ".mjs"))],
+                    ["node", str(work / "apps/web/browser" / (flow + ".mjs"))],
                     cwd=work / "apps/web",
                     env=env,
                     check=True,
