@@ -1,0 +1,4 @@
+tensorflow==2.20.0
+keras==3.11.3
+pyyaml==6.0.3
+psutil==7.1.3

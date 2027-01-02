@@ -1,0 +1,4 @@
+torch==2.8.0+cu126
+transformers==4.57.3
+pyyaml==6.0.3
+psutil==7.1.3
