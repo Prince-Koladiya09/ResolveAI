@@ -3,13 +3,14 @@ import { loadEnvFile } from 'node:process'
 import assert from 'node:assert/strict'
 
 loadEnvFile('../../.env')
+const origin = 'http://127.0.0.1:'+Number(process.env.DEMO_PORT || 5173)
 const browser=await chromium.launch()
 const button=(p,name)=>p.getByRole('button',{name,exact:true})
 const click=(p,name)=>button(p,name).click()
 async function login(role='agent') {
   const page=await browser.newPage()
   page.setDefaultTimeout(30000)
-  await page.goto('http://127.0.0.1:5173')
+  await page.goto(origin)
   await page.getByLabel('Email address').fill(role+'@resolveai.test')
   await page.getByLabel('Password').fill(process.env['DEMO_'+role.toUpperCase()+'_PASSWORD'])
   await click(page,'Sign in')
@@ -121,7 +122,7 @@ async function conflict(){
   assert.deepEqual(await replay.json(),await response.json())
   await p.reload()
   await p.getByText('Resolved',{exact:true}).waitFor()
-  const detail=await p.request.get('http://127.0.0.1:5173/api/v1/tickets/'+new URL(p.url()).hash.slice(1))
+  const detail=await p.request.get(origin+'/api/v1/tickets/'+new URL(p.url()).hash.slice(1))
   assert.equal((await detail.json()).reviews.length,1)
   console.log('A5 conflicting reviewer blocked, replay returned original receipt')
 }

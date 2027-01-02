@@ -1,0 +1,33 @@
+{
+  "intent": {
+    "name": "local-v1",
+    "checksum": "4ed4b930ae2f762bbf901756f158f7f2ef7c9e51da61dfcebd5cccd670d9985d",
+    "dataset_hash": "cd7aed59f370c9434c74016f14166d92041b7b165f729ebbe61f96673b93f429",
+    "run_id": "4f3cbe5e-0520-49d7-961b-5b2ff9628566",
+    "rollback_id": null,
+    "rationale": "Select validated CPU logistic regression with abstention and small footprint for the synthetic local release",
+    "commit_sha": "cbd4fc162eb78a1a07bba5e1017eb9d75b4ac94d",
+    "model_name": "LogisticRegression",
+    "evaluation": "576bf615-3f09-49f5-aec1-39f4f1d44eb5",
+    "test_macro_f1": "0.996731555948322"
+  },
+  "generator": {
+    "model": "qwen2.5:1.5b",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "prompt": "support-v3"
+  },
+  "review": {
+    "cases": 80,
+    "signed": false,
+    "human_grounding": null,
+    "time_saved": null
+  },
+  "evidence_sha256": {
+    "reports/review-packet.json": "8634dd5219276d577847cd8b10c3b35dfa3abaca096a26e7ceef162d0381f8c3",
+    "reports/retrieval-validation.json": "dda82040b1ade863616552086b7abc90c2862699c5496a453ad55defe748a09e",
+    "reports/latency.md": "07779807365f0ca2e0ef62913bf89a07d8be50d27083ac255b572f721926ed8c",
+    "reports/intent-test-4f3cbe5e-0520-49d7-961b-5b2ff9628566.json": "627d203b06280b1cf5adcb4464473f7a0d6acaa4166038d5a2d649d4203e0771",
+    "reports/distilbert-experiment.json": "9671d99307f020d5c742af55ca5ab54cef45b0e6625791314e9d996c86ba7669",
+    "reports/adapter.json": "7e67b1475fc7d06899087fa623c2c2db2badccb22dd848dfcd903036b32643e0"
+  }
+}

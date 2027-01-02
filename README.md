@@ -2,6 +2,24 @@
 
 Local English-language support desk for a fictional shop. See [release checks](docs/PROGRESS.md) for implemented functionality.
 
+## Local release
+
+ResolveAI classifies requests, retrieves policy passages and proposes replies for a human reviewer. Approval records a local decision without contacting customers.
+
+![A reviewer compares a synthetic duplicate payment request with the active card policy](docs/demo/evidence.png)
+
+Follow the [three-minute walkthrough](docs/DEMO.md), inspect the [architecture](docs/ARCHITECTURE.md) or review the [model cards](docs/MODEL_CARDS.md).
+
+| Measurement | Local result |
+| --- | --- |
+| [Frozen intent test](reports/intent-test-4f3cbe5e-0520-49d7-961b-5b2ff9628566.md) | 0.9967 macro F1 before abstention on 4,031 synthetic examples. Routed coverage 95.16% |
+| [Retrieval validation](reports/retrieval.md) | Hybrid Recall@5 of 1.00 on 18 answerable cases across six active passages. Two missed the answer threshold |
+| [HTTP load](reports/latency.md) | Final p95 of 315 ms for ticket reads and 161 ms for job submissions with ten clients. Earlier runs had intermittent 503s |
+
+The [release manifest](reports/release.json) records model identities and evidence checksums. The [80-case candidate packet](reports/review-packet.json) still requires [human review](docs/BLIND_REVIEW.md). Human support ratings and time savings remain unmeasured. [Escalation outcomes](reports/escalation.md) are unavailable. A local PostgreSQL clock shift coincided with intermittent missing policy results in tests. The exact cause is unresolved.
+
+For recovery and reproduction see [operations](docs/OPERATIONS.md), [fresh installation and restore](docs/ROLLBACK.md) and [offline experiments](training/README.md). AWS deployment is deferred.
+
 ## Local demo
 
 From the repository root, with Docker Compose v2 and Python installed, use these commands in PowerShell or a POSIX shell.

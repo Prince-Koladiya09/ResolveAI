@@ -1,0 +1,167 @@
+{
+  "evaluation": "576bf615-3f09-49f5-aec1-39f4f1d44eb5",
+  "run": "4f3cbe5e-0520-49d7-961b-5b2ff9628566",
+  "task": "intent",
+  "model": "LogisticRegression",
+  "split": "test",
+  "commit": "cbd4fc162eb78a1a07bba5e1017eb9d75b4ac94d",
+  "checksum": "4ed4b930ae2f762bbf901756f158f7f2ef7c9e51da61dfcebd5cccd670d9985d",
+  "dataset": "cd7aed59f370c9434c74016f14166d92041b7b165f729ebbe61f96673b93f429",
+  "n": 4031,
+  "labels": [
+    "account",
+    "billing",
+    "delivery",
+    "other",
+    "refund",
+    "technical"
+  ],
+  "confusion": [
+    [
+      748,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      740,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      2,
+      0,
+      738,
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1196,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      448,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      150
+    ]
+  ],
+  "by_label": {
+    "account": {
+      "support": 748,
+      "recall": 1.0,
+      "f1": 0.9986648865153538
+    },
+    "billing": {
+      "support": 742,
+      "recall": 0.9973045822102425,
+      "f1": 0.9986504723346828
+    },
+    "delivery": {
+      "support": 744,
+      "recall": 0.9919354838709677,
+      "f1": 0.9959514170040485
+    },
+    "other": {
+      "support": 1198,
+      "recall": 0.998330550918197,
+      "f1": 0.9970821175489787
+    },
+    "refund": {
+      "support": 449,
+      "recall": 0.9977728285077951,
+      "f1": 0.996662958843159
+    },
+    "technical": {
+      "support": 150,
+      "recall": 1.0,
+      "f1": 0.9933774834437086
+    }
+  },
+  "macro_f1": 0.996731555948322,
+  "coverage": 0.9516249069709749,
+  "error_when_accepted": 0.0,
+  "p95_ms": 0.10169999995923718,
+  "errors": [
+    {
+      "id": "9dffa5126e2c91819ed044d8",
+      "expected": "delivery",
+      "predicted": "account",
+      "routed": "unknown"
+    },
+    {
+      "id": "ac153f7ccf4cd7aa01c84853",
+      "expected": "delivery",
+      "predicted": "account",
+      "routed": "unknown"
+    },
+    {
+      "id": "93be492a07561ca39972908e",
+      "expected": "refund",
+      "predicted": "other",
+      "routed": "unknown"
+    },
+    {
+      "id": "21c399a677f362816a980c2a",
+      "expected": "other",
+      "predicted": "refund",
+      "routed": "unknown"
+    },
+    {
+      "id": "f45a92252ee09c886014f12b",
+      "expected": "other",
+      "predicted": "refund",
+      "routed": "unknown"
+    },
+    {
+      "id": "5d8ab51dbbfcba7def3566d6",
+      "expected": "billing",
+      "predicted": "technical",
+      "routed": "unknown"
+    },
+    {
+      "id": "a5ab99d6c32c30e30fc81f0a",
+      "expected": "billing",
+      "predicted": "technical",
+      "routed": "unknown"
+    },
+    {
+      "id": "8729e26debffdc73aeb04d44",
+      "expected": "delivery",
+      "predicted": "other",
+      "routed": "unknown"
+    },
+    {
+      "id": "0ba382c48cb3d380577bcaca",
+      "expected": "delivery",
+      "predicted": "other",
+      "routed": "unknown"
+    },
+    {
+      "id": "0f831cd36c468286889725a0",
+      "expected": "delivery",
+      "predicted": "other",
+      "routed": "unknown"
+    }
+  ]
+}
